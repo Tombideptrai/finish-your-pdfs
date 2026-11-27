@@ -61,7 +61,7 @@ The Alcheris MCP server (`alcheris-mcp`, also exposed as the claude.ai Alcheris 
 
 - **Read first:** `whoami` (which account/server you act as), `list_lessons`, `get_lesson`, `get_block_content`, `get_lesson_quality`, `get_lesson_analytics`.
 - **Create:** `create_lesson`, `add_page`, `add_block`, `add_artifact_block` (from the artifact library).
-- **Edit in place:** `update_lesson` (title, description, publish), `update_page` (title, `layout`, `right_panel_mode`), `update_block` (merges content; `raw: true` replaces it exactly).
+- **Edit in place:** `update_lesson` (title, description, visibility; it cannot publish, so tell the creator to press Publish in Alcheris), `update_page` (title, `layout`, `right_panel_mode`), `update_block` (merges content; `raw: true` replaces it exactly).
 - **Restructure without losing content:** `move_block` (within a page, across panels, or to another page; the block keeps its id and content), `reorder_blocks` (the full order of one page's panels), and `save_lesson_structure` (one atomic write of every page and block: places existing blocks by id, adds new ones, deletes the ones you list).
 - **Delete:** `delete_block`, `delete_page`, `delete_lesson`. Only with clear user intent.
 - **Media and artifacts:** `image_search`, `video_search`, `youtube_search`; `upload_asset` (put your own image, video, audio or PDF in the teacher's asset library and get its URL), `list_assets` (reuse what is already there); `list_artifacts`, `save_artifact`, `duplicate_artifact`. `upload_asset` takes a local `file_path` on a local (stdio) MCP connection; through the hosted connector it takes `content_base64` for files up to about 2.5 MB. Larger files go through the app at `/teacher/assets`. There is no upload from URL.

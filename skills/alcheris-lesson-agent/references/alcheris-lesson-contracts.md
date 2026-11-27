@@ -8,7 +8,7 @@ The Alcheris MCP server (`mcp-server/` in the app repo, package `alcheris-mcp`) 
 |---|---|
 | Identity | `whoami` |
 | Read | `list_lessons`, `get_lesson`, `get_block_content`, `get_lesson_quality`, `get_lesson_analytics` |
-| Lesson | `create_lesson(title, description)`, `update_lesson(lesson_id, title?, description?, is_published?)`, `delete_lesson` |
+| Lesson | `create_lesson(title, description)`, `update_lesson(lesson_id, title?, description?, visibility?)` (no publishing: the creator presses Publish in Alcheris), `delete_lesson` |
 | Page | `add_page(lesson_id, title, layout="split", position?)`, `update_page(lesson_id, page_index, title?, layout?, right_panel_mode?)`, `delete_page(lesson_id, page_id)` |
 | Block | `add_block(lesson_id, page_index, panel, block_type, content?, position?, raw=False)`, `update_block(lesson_id, page_index, block_id, content, new_type?, raw=False)`, `delete_block(lesson_id, block_id)` |
 | Restructure | `move_block`, `reorder_blocks`, `save_lesson_structure` (below) |
