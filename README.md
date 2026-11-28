@@ -1,165 +1,111 @@
-# Alcheris Lesson Agent Skill
+# Alcheris Lesson Agent
 
-An installable AI skill for creating, editing, auditing, and repairing interactive
-self-study lessons in Alcheris. It works with Codex, Claude Code, and any MCP-compatible
-agent, and it is the single source of truth that Alcheris's own native in-app agent
-derives from.
+**Turn your notes and PDFs into practice you actually finish.**
 
-Alcheris is subject-neutral. The skill is designed for charts, coding, math, science,
-product training, language lessons, exam prep, professional skills, and other
-interactive learning experiences.
+Give your AI agent a PDF, a set of notes or a video transcript. This skill has it build
+an interactive lesson in [Alcheris](https://alcheris.com): games, animated explainers
+and practice that checks your answers, all playable on desktop and phone.
 
-## What The Skill Does
+It works with Claude Code, Claude, ChatGPT, Codex and any MCP-compatible agent.
 
-The skill helps an AI agent turn source material into an Alcheris lesson that is:
+## Try a lesson first
 
-- learner-facing, not a teacher lesson plan,
-- structured as a self-study experience,
-- built with the right Alcheris blocks and full-panel modes,
-- **interactive by default** - it reaches for the alive blocks (animated graphs, staged
-  illustrations, before/after sliders) instead of static text and images when the
-  content has movement, parameters, or a process,
-- **designed for the mobile path** - lessons collapse cleanly into mobile learning beats,
-- checked for empty or weak blocks, and verified through the student/player route,
-- **safe to revise** - edits to a teacher's lesson go into a copy, and restructures use the
-  connector's `move_block`, `reorder_blocks`, and `save_lesson_structure` tools instead of
-  delete-and-re-add, so formatting and block ids survive.
+Every lesson in these courses was built with this skill. Each course has a free
+preview lesson.
 
-Artifact blocks (sandboxed HTML/CSS/JS learning objects) are built with the sibling skill
-`skills/alcheris-artifact-builder`. The lesson-agent skill decides whether a lesson needs
-one; the artifact builder covers sizing, phones, validation, and upload.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://alcheris.com/course/4471e94b-c6fd-4bd0-a706-c281415c5931"><img src="docs/images/ielts.webp" alt="IELTS Writing Task 1 Foundation course cover"></a>
+      <br><b><a href="https://alcheris.com/course/4471e94b-c6fd-4bd0-a706-c281415c5931">IELTS Writing Task 1</a></b>
+      <br>Describe trend graphs, processes and maps.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://alcheris.com/course/809e4572-4c88-4326-9af8-8d1151e7e326"><img src="docs/images/sat.webp" alt="SAT Math: Linear Models and Systems course cover"></a>
+      <br><b><a href="https://alcheris.com/course/809e4572-4c88-4326-9af8-8d1151e7e326">SAT Math: Linear Models</a></b>
+      <br>Turn word problems into lines you can read and solve.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://alcheris.com/course/6061507d-dc6f-4c27-9c7d-c89bb2c42a5a"><img src="docs/images/coding.webp" alt="Technical Foundations: Build Your Own X course cover"></a>
+      <br><b><a href="https://alcheris.com/course/6061507d-dc6f-4c27-9c7d-c89bb2c42a5a">Build Your Own X</a></b>
+      <br>Build your own Git and a search engine, and query real data with SQL in the browser.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://alcheris.com/course/18518d22-cfe8-4b9a-85eb-1e5dc6c9bc82"><img src="docs/images/finance.webp" alt="Time Value of Money: Finance Foundations course cover"></a>
+      <br><b><a href="https://alcheris.com/course/18518d22-cfe8-4b9a-85eb-1e5dc6c9bc82">Time Value of Money</a></b>
+      <br>Why a dollar today beats a dollar later.
+    </td>
+  </tr>
+</table>
 
-The core learning spine is:
+## Get started
 
-```text
-orient -> recognize/notice -> explore deeper -> explain/model -> guided practice -> independent application -> check/reflect
-```
+You need a free [Alcheris account](https://alcheris.com). Lessons you keep for
+yourself are unlimited.
 
-## Interactive Blocks And Mobile Beats
+**1. Connect Alcheris to your agent.** The connector address is `https://alcheris.com/mcp`.
+You sign in to Alcheris once, and no token is needed.
 
-Two things separate a lively Alcheris lesson from a boring one:
+- **Claude or Claude Desktop:** Settings → Connectors → Add custom connector, then enter
+  the address above.
+- **Claude Code:**
 
-1. **Interactive-first block choice.** When the source has movement, parameters, a
-   before/after state, or a process, the skill authors an interactive block instead of a
-   static equivalent - e.g. an `interaction` graph with slider reveal rather than a
-   static chart image. See `references/alcheris-interactive-blocks.md`.
-2. **Beat-aware structure.** Alcheris is self-study; many learners are on phones. Pages
-   auto-collapse into learning beats, and beat quality depends on how blocks are ordered
-   and signposted. See `references/alcheris-learning-beats.md`.
+  ```bash
+  claude mcp add --transport http alcheris https://alcheris.com/mcp
+  ```
 
-`skills/alcheris-lesson-agent/data/block-contracts.json` is the machine-readable source
-of truth for interactive-block schemas, mobile behavior, and beats. The human references
-and the Alcheris native in-app agent's system prompt both derive from it, so the public
-skill and the app never drift.
+  Then run `/mcp` in Claude Code to sign in.
+- **ChatGPT (Developer mode), Cursor, VS Code:** add the same address as a remote MCP
+  server.
 
-## Repository Layout
-
-```text
-.
-|-- README.md
-|-- docs/
-|   |-- env.example
-|   |-- install.md
-|   |-- mcp-config.example.json
-|   `-- release-checklist.md
-|-- examples/
-|   |-- prompts.md
-|   `-- trend-graph-lesson-done-right.md
-`-- skills/
-    |-- alcheris-lesson-agent/
-    |   |-- SKILL.md
-    |   |-- agents/openai.yaml
-    |   |-- data/block-contracts.json
-    |   |-- references/
-    |   |   |-- alcheris-block-inventory.md
-    |   |   |-- alcheris-interactive-blocks.md
-    |   |   |-- alcheris-learning-beats.md
-    |   |   |-- alcheris-lesson-contracts.md
-    |   |   `-- alcheris-teacher-personas.md
-    |   `-- scripts/validate_alcheris_lesson.py
-    `-- alcheris-artifact-builder/
-        |-- SKILL.md
-        |-- assets/ (starter template, graph-skins example)
-        |-- references/ (contract, frame-and-sizing, upload-and-verify)
-        `-- scripts/ (validate_artifact.py, frame_check.html)
-```
-
-## Quick Start
-
-1. Install the skill:
-
-```powershell
-$SkillHome = "$env:USERPROFILE\.codex\skills"
-New-Item -ItemType Directory -Force -Path $SkillHome
-Copy-Item -Recurse -Force ".\skills\alcheris-lesson-agent" $SkillHome
-```
-
-macOS/Linux:
+**2. Add the skill.** It teaches your agent how to build a good lesson.
 
 ```bash
-mkdir -p ~/.codex/skills
-cp -R ./skills/alcheris-lesson-agent ~/.codex/skills/
+git clone https://github.com/Tombideptrai/alcheris-lesson-agent.git
+# Claude Code
+cp -R alcheris-lesson-agent/skills/* ~/.claude/skills/
+# Codex
+cp -R alcheris-lesson-agent/skills/* ~/.codex/skills/
 ```
 
-2. Install and connect the Alcheris MCP server. See [docs/install.md](docs/install.md).
+In Claude.ai, zip the `skills/alcheris-lesson-agent` folder and upload it as a custom
+skill instead. Full setup, including Windows: [docs/install.md](docs/install.md).
 
-3. Ask your agent:
+**3. Ask for a lesson.**
 
 ```text
-Use $alcheris-lesson-agent to create an interactive Alcheris lesson from these notes.
+Turn this PDF into an Alcheris lesson I can practise with.
 ```
 
-More prompts: [examples/prompts.md](examples/prompts.md). A worked before/after is in
-[examples/trend-graph-lesson-done-right.md](examples/trend-graph-lesson-done-right.md).
+More prompts: [examples/prompts.md](examples/prompts.md).
 
-## Required Environment
+## What a lesson built with it includes
 
-The Alcheris MCP server expects:
+- **It covers the whole source.** Every point in your material ends up in the lesson,
+  not just the introduction.
+- **You try things before you're told.** Concept pages open with something to drag,
+  slide or play with, and the explanation comes after.
+- **There's a game in every lesson,** plus animated diagrams instead of walls of text.
+- **You produce something.** Practice ends with you writing, solving or coding, not
+  only picking answers. Model answers appear after you try.
+- **Real code runs in the browser.** Python, JavaScript and SQL exercises run on your
+  device, with step-by-step checks.
+- **It works on a phone.** Lessons fold into short mobile steps automatically.
 
-```text
-ALCHERIS_URL=http://localhost:8000
-ALCHERIS_EMAIL=your-login-or-email
-ALCHERIS_PASSWORD=your-password
-```
+## What's in this repo
 
-Never commit real credentials.
+| Folder | What it is |
+| --- | --- |
+| [`skills/alcheris-lesson-agent`](skills/alcheris-lesson-agent) | The lesson-building skill: rules, block contracts and a validator. |
+| [`skills/alcheris-artifact-builder`](skills/alcheris-artifact-builder) | Builds the interactive pieces inside lessons: games, simulations and animations. |
+| [`examples`](examples) | Prompts and a worked before/after lesson. |
+| [`docs`](docs) | Install guide and maintainer notes. |
 
-## Validation
+This repo is the source of truth for the skill. The Alcheris app and its built-in agent
+use the same rules. Maintainers, see [docs/maintainers.md](docs/maintainers.md).
 
-Validate the skill folder:
+## License
 
-```bash
-python /path/to/skill-creator/scripts/quick_validate.py ./skills/alcheris-lesson-agent
-```
-
-Validate a saved Alcheris lesson (checks block contracts, interactive-block schemas, and
-mobile-beat structure):
-
-```bash
-ALCHERIS_EMAIL=your-login-or-email \
-ALCHERIS_PASSWORD=your-password \
-python ./skills/alcheris-lesson-agent/scripts/validate_alcheris_lesson.py <lesson-id>
-```
-
-Windows PowerShell:
-
-```powershell
-$env:ALCHERIS_EMAIL="your-login-or-email"
-$env:ALCHERIS_PASSWORD="your-password"
-python .\skills\alcheris-lesson-agent\scripts\validate_alcheris_lesson.py <lesson-id>
-```
-
-## Using This As The Source Of Truth
-
-The Alcheris app vendors this skill (including `data/block-contracts.json`) into its own
-repo with a sync script, and its native agent builds part of its system prompt from that
-data. When you change the skill here, re-run the app's `tools/sync_skill.py` so the app
-and this public skill stay in sync.
-
-## Notes For Maintainers
-
-- Keep `SKILL.md` concise. Put detailed contracts and design patterns in `references/`.
-- Keep `data/block-contracts.json` authoritative; update it and the references together.
-- Do not put credentials in examples.
-- Keep MCP setup documentation at repo level, not inside the skill folder.
-- Run the checklist in [docs/release-checklist.md](docs/release-checklist.md) before publishing.
+See [LICENSE](LICENSE).

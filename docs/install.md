@@ -2,8 +2,7 @@
 
 This guide assumes:
 
-- You have access to an Alcheris backend.
-- You have an Alcheris account.
+- You have an Alcheris account (free at https://alcheris.com).
 - You have an MCP-compatible agent environment such as Codex, Claude Desktop, Claude Code, or another MCP client.
 
 ## 1. Install The Skill
@@ -27,48 +26,40 @@ cp -R ./skills/alcheris-lesson-agent ~/.codex/skills/
 
 Restart Codex if your environment does not hot-reload skills.
 
-## 2. Install The Alcheris MCP Server
+## 2. Connect Alcheris (hosted connector, recommended)
 
-From an Alcheris app checkout that contains `mcp-server/`:
+The hosted connector lives at `https://alcheris.com/mcp`. You sign in to Alcheris once
+through your browser, and no token or password is stored in your agent.
+
+- **Claude or Claude Desktop:** Settings → Connectors → Add custom connector, enter
+  `https://alcheris.com/mcp`, click **Connect**, sign in and approve.
+- **Claude Code:**
+
+  ```bash
+  claude mcp add --transport http alcheris https://alcheris.com/mcp
+  ```
+
+  Then run `/mcp` in Claude Code to sign in.
+- **ChatGPT (Developer mode), Cursor, VS Code:** add the same address as a remote MCP
+  server.
+
+You can disconnect anytime in Alcheris under **Settings → Connected apps**.
+
+For Claude Code, copy the skill into `~/.claude/skills/` instead of the Codex folder in
+step 1.
+
+## 3. Local MCP server (development only)
+
+Use this only when you work on a local Alcheris backend. From an Alcheris app checkout
+that contains `mcp-server/`:
 
 ```bash
 cd path/to/lesson-maker/mcp-server
 pip install -e .
 ```
 
-This installs the `alcheris-mcp` command.
-
-Check that it is available:
-
-```bash
-alcheris-mcp --help
-```
-
-Some MCP stdio servers do not print a normal help screen. If the command exists but waits for input, that is usually fine.
-
-## 3. Configure Environment Variables
-
-Create local environment variables. Do not commit these values.
-
-Windows PowerShell:
-
-```powershell
-$env:ALCHERIS_URL="http://localhost:8000"
-$env:ALCHERIS_EMAIL="your-login-or-email"
-$env:ALCHERIS_PASSWORD="your-password"
-```
-
-macOS/Linux:
-
-```bash
-export ALCHERIS_URL="http://localhost:8000"
-export ALCHERIS_EMAIL="your-login-or-email"
-export ALCHERIS_PASSWORD="your-password"
-```
-
-## 4. Connect The MCP Server
-
-Use your MCP client's config format. The generic JSON shape is:
+Then configure your client with placeholder values you replace locally. Do not commit
+real values.
 
 ```json
 {
@@ -87,7 +78,7 @@ Use your MCP client's config format. The generic JSON shape is:
 
 A copy is provided at [mcp-config.example.json](mcp-config.example.json).
 
-## 5. Test The Connection
+## 4. Test The Connection
 
 Ask your agent:
 
@@ -101,7 +92,7 @@ Then ask:
 Use $alcheris-lesson-agent to audit one existing lesson and report empty blocks, weak block choices, and panel-mode issues.
 ```
 
-## 6. Create A Lesson
+## 5. Create A Lesson
 
 Example:
 
@@ -111,7 +102,7 @@ Use $alcheris-lesson-agent and the Alcheris MCP to create a self-study lesson fr
 
 ## Troubleshooting
 
-- If the MCP server cannot authenticate, check `ALCHERIS_URL`, `ALCHERIS_EMAIL`, and `ALCHERIS_PASSWORD`. Some Alcheris deployments accept a username as the `ALCHERIS_EMAIL` value.
-- If the skill does not trigger, confirm `skills/alcheris-lesson-agent/SKILL.md` exists under your Codex skills directory.
+- If the hosted connector cannot sign in, disconnect it in Alcheris under **Settings → Connected apps** and connect again. For the local server, check `ALCHERIS_URL`, `ALCHERIS_EMAIL`, and `ALCHERIS_PASSWORD`. Some Alcheris deployments accept a username as the `ALCHERIS_EMAIL` value.
+- If the skill does not trigger, confirm `skills/alcheris-lesson-agent/SKILL.md` exists under your Codex or Claude Code skills directory.
 - If lessons save but render badly, open `/learn/<lesson-id>` and run `scripts/validate_alcheris_lesson.py`.
 - If a full-panel page looks wrong, make sure `rightPanelMode` matches the right-panel block type.

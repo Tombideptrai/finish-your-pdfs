@@ -26,9 +26,15 @@ python ./skills/alcheris-lesson-agent/scripts/validate_alcheris_lesson.py <lesso
 
 ## MCP
 
-- `alcheris-mcp` is installable from the Alcheris MCP server package.
+- The README and `docs/install.md` lead with the hosted connector `https://alcheris.com/mcp`.
+- `alcheris-mcp` is installable from the Alcheris MCP server package (local development).
 - Example MCP config uses placeholder credentials.
-- Docs tell users to set `ALCHERIS_URL`, `ALCHERIS_EMAIL`, and `ALCHERIS_PASSWORD`.
+
+## README Gallery
+
+- Every course in the gallery is public and released, with a free preview lesson that opens logged out.
+- When a new demo course goes public, add its card and its cover in `docs/images/`.
+- Every gallery link returns the course page (open each one logged out).
 
 ## Functional Smoke Test
 
