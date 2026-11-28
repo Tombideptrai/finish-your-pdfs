@@ -63,11 +63,11 @@ You sign in to Alcheris once, and no token is needed.
 **2. Add the skill.** It teaches your agent how to build a good lesson.
 
 ```bash
-git clone https://github.com/Tombideptrai/alcheris-lesson-agent.git
+git clone https://github.com/Tombideptrai/finish-your-pdfs.git
 # Claude Code
-cp -R alcheris-lesson-agent/skills/* ~/.claude/skills/
+cp -R finish-your-pdfs/skills/* ~/.claude/skills/
 # Codex
-cp -R alcheris-lesson-agent/skills/* ~/.codex/skills/
+cp -R finish-your-pdfs/skills/* ~/.codex/skills/
 ```
 
 In Claude.ai, zip the `skills/alcheris-lesson-agent` folder and upload it as a custom
@@ -108,4 +108,6 @@ use the same rules. Maintainers, see [docs/maintainers.md](docs/maintainers.md).
 
 ## License
 
-See [LICENSE](LICENSE).
+[PolyForm Shield 1.0.0](LICENSE). Use it for anything, including building and selling
+your own courses. The one thing it rules out is using it to build a product that
+competes with Alcheris. Versions published before this change remain under MIT.
