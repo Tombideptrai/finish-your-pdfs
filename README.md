@@ -11,7 +11,7 @@ It works with Claude Code, Claude, ChatGPT, Codex and any MCP-compatible agent.
 ## Try a lesson first
 
 Every lesson in these courses was built with this skill. Each course has a free
-preview lesson.
+preview lesson you can open without an account.
 
 <table>
   <tr>
