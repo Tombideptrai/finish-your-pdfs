@@ -73,6 +73,9 @@ cp -R finish-your-pdfs/skills/* ~/.codex/skills/
 In Claude.ai, zip the `skills/alcheris-lesson-agent` folder and upload it as a custom
 skill instead. Full setup, including Windows: [docs/install.md](docs/install.md).
 
+No account yet? Skip step 1. In Claude Code or Codex the skill publishes a 7-day lesson
+link anyone can play, plus a private claim link: sign up free there to keep it.
+
 **3. Ask for a lesson.**
 
 ```text

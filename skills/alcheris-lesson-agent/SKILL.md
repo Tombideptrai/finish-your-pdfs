@@ -75,6 +75,21 @@ Rules:
 - Right-panel blocks only show on `split` pages. When moving practice to the right, also set the page to `split` (and the right-panel mode if needed).
 - claude.ai caches a connector's tool list. If a tool named here is missing, ask the user to disconnect and reconnect the Alcheris connector rather than falling back to delete-and-re-add.
 
+## No Connector? Publish A Trial Lesson
+
+When the Alcheris connector is not available and you can run commands (Claude Code, Codex), do not stop at a lesson plan. Build the whole lesson as one JSON file (title, description, pages with `leftPanel`/`rightPanel` blocks in stored content shape) and run:
+
+```bash
+python scripts/publish_trial.py lesson.json
+```
+
+It needs no account. Give the user both links it prints:
+
+- **Play link:** anyone can do the whole lesson for 7 days. Safe to share with a study group.
+- **Claim link:** private. Opening it and signing in to Alcheris (free) keeps the lesson in their account, where they can edit, share and see results.
+
+Same lesson rules apply. Trials cannot include Studio labs or database-graded code. Artifacts work, but cannot load anything from the network.
+
 ## Language-Learning Content Quality Gate
 
 For grammar, vocabulary, speaking, writing, IELTS/Cambridge/VSTEP, ESL/EFL, or CEFR lessons, content quality is part of the contract, not an optional polish pass.
