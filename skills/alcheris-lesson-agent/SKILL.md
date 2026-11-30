@@ -70,6 +70,7 @@ Rules:
 
 - Prefer `save_lesson_structure` for any change touching several pages or blocks. It either saves everything or nothing.
 - Send `raw: true` whenever the content is already built, such as content copied from `get_block_content` or another lesson. Without it, the tool rebuilds the content (plain text becomes rich text, quiz questions are normalized), which can strip formatting.
+- Write formulas as LaTeX: `$...$` inline, `$$...$$` on its own line for a display formula, in text, callout, accordion and quiz fields. Learners see them typeset. No Unicode look-alikes (`x²`, `√`) or equation images. Price-vs-math rules and the stored node shape: `references/alcheris-lesson-contracts.md` ("Math").
 - An `edit_conflict` error means the lesson changed after you read it. Re-read with `get_lesson`, re-apply your change, and save again. Never retry blindly.
 - A `block_contract_invalid` error lists `block_contract_errors` with the page, panel, and block index. Fix that block; nothing was saved.
 - Right-panel blocks only show on `split` pages. When moving practice to the right, also set the page to `split` (and the right-panel mode if needed).
