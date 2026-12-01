@@ -347,30 +347,30 @@
     "override_values": ["full", "viewer", "simplified", "desktop_recommended", "desktop_required"]
   },
   "learning_beats": {
-    "definition": "A teaching unit one layer above blocks (setup -> model -> practice -> feedback). Mobile always renders as a sequence of beats; desktop learners can also toggle a guided flow that reveals blocks one at a time using the same engine.",
+    "definition": "Every page plays as a series of stages on desktop and phones alike. A stage is an explanation (its left-panel blocks) followed by an exercise (its right-panel blocks; on a single page, the activity that closes the stage). Desktop shows one stage at a time with a Continue bar and folds earlier stages; phones show each stage as two screens (explanation, then exercise).",
     "auto_generation": {
-      "override": "If page.mobileBeatsOverride is a non-empty array, it is used verbatim.",
-      "single_layout": "Split on headings; every activity block closes the current beat.",
-      "split_layout": "Each right-panel activity anchors one beat; left blocks attach by heading section (if >1 heading) or by even chunking; extra left groups become trailing beats."
+      "override": "If page.mobileBeatsOverride is a non-empty array of {label, blockIds}, it defines custom stages. Blocks keep page order inside a stage; a block not listed joins the stage of the block above it in its panel.",
+      "single_layout": "A stage runs up to and including each activity; blocks after the last activity form a closing stage with no exercise. A reading-only page is one stage.",
+      "split_layout": "One right-panel exercise: one stage with every left block as the explanation. Several right exercises: the left explanation with the first exercise, then each further exercise as its own stage. Left-panel warm-ups stay in the explanation."
     },
     "authoring_rules": [
-      "Signpost with one heading per teaching point so beats break where meaning breaks.",
-      "Keep each right-panel activity next to (or in the same heading section as) the explanation it practices.",
-      "For a split page with N right activities, provide about N left heading sections (rough 1:1).",
+      "Explanation pages are single; practice pages are split. A split page with one exercise needs no stage setup.",
       "Order blocks setup -> model -> practice top to bottom within a panel.",
-      "One dominant activity per beat; split with a heading if a beat mixes unrelated activities.",
+      "Put several exercises in the order learners should do them; each becomes its own stage.",
+      "Never repeat the right-panel exercise as a left warm-up; the learner would do the same widget twice.",
+      "Set custom stages (MCP set_page_stages) only for true back-and-forth pages such as video -> practice -> video -> practice; prefer splitting them into two pages.",
       "For mobile-native interactivity prefer interaction widgets (full); treat canvas/illustration/comparison/mindmap as watch-only on phones. Artifact blocks follow content.mobileBehavior.mode and should be full only when responsive and touch-friendly.",
-      "Every block must stand alone in guided flow: guided flow reveals one block at a time with a Continue button between them. Do not rely on the surrounding blocks being visible for context; put framing in the block's title, heading, or first sentence."
+      "Every block must stand alone: inside a stage, desktop guided flow reveals explanation blocks one at a time. Put framing in the block's title, heading, or first sentence."
     ],
     "override_shape": {
       "mobileBeatsOverride": [
-        { "id": "beat-1", "label": "Introduce variables", "blockIds": ["text-a", "text-b", "quiz-a"] },
-        { "id": "beat-2", "label": "Practice in code", "blockIds": ["text-c", "coding-a"] }
+        { "label": "Watch part 1", "blockIds": ["video-1", "quiz-1"] },
+        { "label": "Watch part 2", "blockIds": ["video-2", "quiz-2"] }
       ]
     }
   },
   "guided_flow": {
-    "description": "Guided flow reveals blocks one at a time with a Continue button. It is always on for mobile, and desktop learners can toggle it in the player header (Layers button). Same beat engine as mobile - authoring rules from learning_beats apply directly.",
+    "description": "Guided flow plays each page stage by stage with a visible Continue bar (desktop) or a Practice/Continue bottom bar (phones). It is on by default; learners can choose Show whole page in the player's ... menu to unfold everything. Authoring rules from learning_beats apply directly.",
     "answer_gated_types": ["quiz", "cloze", "sequence", "essay", "custom_activity", "artifact", "interaction", "branching_scenario"],
     "answer_gate_contract": "In guided flow, an answer-gated block HARD-BLOCKS progression until the learner completes it (the block dispatches a 'block-answered' event). Every gated block must be completable end-to-end: quiz has >=1 valid question, cloze has bracketed answers + wordBank, sequence has >=2 real items, essay has a prompt, custom_activity has a working submit step, artifact calls window.AlcherisArtifact.submit or .complete, interaction is resolvable (slider reaches end, equation puzzle has a valid target), branching_scenario has a valid startNodeId, no broken nextNodeId links, and every path reaches an ending (a node with no choices, or a choice with blank nextNodeId). Blocks with mobile behavior desktop_required are not gated. A gated block that cannot be completed silently traps the learner. Prefer non-gated equivalents (text/callout/image/illustration/chart) for decorative blocks.",
     "empty_block_filter": "The player silently filters empty text/paragraph/h1-h6/quote/code blocks (playerBlockVisibility.js). Do not ship placeholder-only text/heading blocks and assume they will be visible - they won't."

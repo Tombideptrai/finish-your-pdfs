@@ -95,12 +95,12 @@ teaching point. Validate the saved lesson before you finish.
 ## Check The Mobile Path
 
 ```text
-Use $alcheris-lesson-agent to review lesson <lesson-id> for the mobile learning-beat path.
+Use $alcheris-lesson-agent to review lesson <lesson-id> stage by stage.
 
-Confirm each right-panel activity pairs with the explanation it practices, split pages
-have roughly one left heading per right activity, and viewer/desktop_recommended blocks
-are acceptable on a phone or replaced with a mobile-native alternative. Fix block order
-and headings first; set mobileBeatsOverride only if clean auto-grouping is not possible.
+Confirm each exercise comes right after the explanation it practises, no left warm-up
+repeats the right exercise, and viewer/desktop_recommended blocks are acceptable on a
+phone or replaced with a mobile-native alternative. Set stages with set_page_stages only
+for back-and-forth pages (video -> practice -> video -> practice).
 ```
 
 ## Final QA Prompt

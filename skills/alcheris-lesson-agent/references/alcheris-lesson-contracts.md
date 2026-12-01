@@ -586,7 +586,7 @@ After writes:
 8. Confirm images render, not only the image block payload.
 9. Confirm full-panel pages show the intended workspace.
 10. Search learner-facing text for author notes, TODOs, placeholders, or questions to the teacher, and remove them.
-11. Check the mobile path: mentally run beat generation (see `references/alcheris-learning-beats.md`). Each right-panel activity should pair with the explanation it practices; split pages should have roughly one left heading section per right activity; `viewer`/`desktop_recommended` blocks should be acceptable on a phone or replaced with a mobile-native alternative. Set `mobileBeatsOverride` only if clean auto-grouping is not achievable.
+11. Check the stages (see `references/alcheris-learning-beats.md`). Each exercise should come right after the explanation it practises; no left warm-up should repeat the right exercise; `viewer`/`desktop_recommended` blocks should be acceptable on a phone or replaced with a mobile-native alternative. Set stages with `set_page_stages` only for back-and-forth pages.
 
 ## Builder Self-Audit
 

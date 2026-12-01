@@ -1,27 +1,23 @@
-# Alcheris Learning Beats (Guided Flow)
+# Alcheris Page Stages (Guided Flow)
 
-Alcheris is a self-study product. Many learners open lessons on a phone; desktop learners
-can also toggle **guided flow** (the Layers button in the player header) to step through
-the same one-column, block-by-block path. Both experiences run the same learning-beats
-engine - so beat quality decides both, not just the mobile view.
-
-A desktop practice page has two panels (left teaches/explores, right practises); phones and guided desktop have
-one column. Alcheris bridges the two with **learning beats**.
-
-A learning beat is a small teaching unit, one layer above blocks:
+Alcheris is a self-study product. Every page plays as a series of **stages**, on desktop
+and on phones alike:
 
 ```text
-setup / explanation  ->  model / example  ->  practice  ->  feedback / summary
+stage = explanation (left-panel blocks)  ->  exercise (right-panel blocks)
 ```
 
-On mobile (and in desktop guided flow), the lesson is rendered as a sequence of beats,
-not as two panels. The agent that authors the lesson usually does not set beats by hand -
-the app auto-generates them. But **beat quality is decided by authoring choices the agent
-controls.** A lesson that reads well on canvas desktop can collapse into a broken guided
-path if blocks are ordered or grouped carelessly. Design for beats, then let
-auto-generation do the rest.
+- **Desktop:** the left panel shows the current stage's explanation, the right panel only
+  that stage's exercise. A visible Continue bar under the content names the next step
+  ("Continue", "Practice on the right", "Back to the lesson", "Next page"). Earlier stages
+  fold to one line each. Learners can choose "Show whole page" to unfold everything.
+- **Phone:** each stage is two screens: the explanation as one scrolling screen, then the
+  exercise. The bottom bar reads "Practice", then "Continue". Dots show the stage.
 
-Guided flow also reveals blocks **one at a time**, with a Continue button between them.
+On a `single` page, the exercise is the activity that closes the stage. A block's panel
+decides which part it belongs to; a stage only records which blocks it holds.
+
+Inside a stage, desktop guided flow still reveals explanation blocks **one at a time**, with Continue between them.
 This means each block needs to stand on its own visually - do not rely on the surrounding
 blocks being visible for context; put the framing in the block's title, heading, or
 first sentence.
@@ -54,37 +50,34 @@ widget. This is the same rule as the guided-flow one-block-at-a-time reveal - bo
 flatten out contextual dependencies. Blocks that only make sense next to their
 neighbours become unusable notebook items.
 
-## How beats are generated
+## How stages are built automatically
 
-The app runs `generateMobileLearningBeats(page)`:
+With nothing set, the app builds stages itself (`buildPageStages(page)`):
 
-1. If `page.mobileBeatsOverride` is a non-empty array, it is used verbatim.
-2. Else if `layout === "single"`: blocks are split on headings, and **every activity
-   block closes the current beat**. So a beat is roughly:
-   `[heading?] + explanation text/callout + one activity`.
-3. Else (split layout): **each right-panel practice activity anchors one beat.** Left-panel blocks
-   are attached to those beats either by heading section (when the left panel has more
-   than one heading) or by even chunking (when it does not). Extra left groups become
-   trailing beats.
+1. **Split page, one right-panel exercise:** one stage. Every left block is the
+   explanation, then the exercise. (Most practice pages: 108 of 136 in our math and
+   finance lessons.)
+2. **Split page, 2-3 right exercises:** the left explanation with the first exercise,
+   then each further exercise as its own stage. Instructions above an activity on the
+   right ride along with it.
+3. **Single page:** a stage runs up to and including each activity. Blocks after the last
+   activity form a closing stage with no exercise. A reading-only page is one stage.
+4. **Left-panel warm-ups stay in the explanation.** A warm-up artifact on the left plays
+   before the exercise. Do not repeat the right-panel exercise as a left warm-up: the
+   learner then does the same widget twice. Make the warm-up a different, smaller step,
+   or drop it.
 
-Implication: the algorithm can only pair things that are ordered and signposted well.
+## Stage-friendly authoring rules
 
-## Beat-friendly authoring rules
-
-Follow these so auto-generation produces a clean mobile path:
-
-- **Signpost with headings.** A heading starts a new beat. Put one heading per teaching
-  point so beats break where the meaning breaks.
-- **Pair each practice activity with its explanation.** The left explanation/exploration
-  that a right-panel activity practises should sit in the same heading section (or in
-  matching order). Do not put all explanations first and all activities after.
-- **Aim for rough 1:1.** When a split page has N right-panel practice activities, provide about N
-  left-panel heading sections. This lets the generator map explanation -> activity
-  cleanly instead of chunking blindly.
+- **Explanation pages are single, practice pages are split** (as before). One split page
+  with one exercise needs no stage setup.
 - **Order within a panel matters.** Setup before model before practice, top to bottom.
+- **Several exercises on one page:** put them in the order learners should do them. Each
+  becomes its own stage after the explanation.
+- **True back-and-forth pages** (video 1 -> practice 1 -> video 2 -> practice 2, or
+  explain A -> try A -> explain B -> try B) are the only pages that need custom stages.
+  Prefer splitting them into two pages; set custom stages when they belong on one page.
 - **Keep supporting media next to what it explains** (image/callout beside its text).
-- **One dominant activity per beat.** If a beat would contain several unrelated
-  activities, split the teaching point across two headings.
 
 ## Mobile behavior by block type
 
@@ -111,32 +104,32 @@ mark it `desktop_required` on purpose rather than shipping a cramped fake.
 is responsive and touch-friendly, `viewer` when it is read/watch only, and
 `desktop_required` when the learning action truly cannot be completed on a phone.
 
-## Setting beats explicitly (override)
+## Setting stages by hand (back-and-forth pages only)
 
-Set an override only when clean auto-grouping is not achievable (e.g. two text blocks
-must join one activity across a heading boundary):
+Use the MCP tool `set_page_stages(lesson_id, page_index, stages)`; creators use the
+**Stages** button beside the Single / Split switch in the editor.
 
 ```json
-{
-  "mobileBeatsOverride": [
-    { "id": "beat-1", "label": "Introduce variables", "blockIds": ["text-a", "text-b", "quiz-a"] },
-    { "id": "beat-2", "label": "Practice in code",    "blockIds": ["text-c", "coding-a"] }
-  ]
-}
+[
+  { "label": "Watch part 1", "block_ids": ["video-1", "quiz-1"] },
+  { "label": "Watch part 2", "block_ids": ["video-2", "quiz-2"] }
+]
 ```
 
-- `label` is teacher-facing organization (auto-labeled from the first heading/text if
-  omitted). `blockIds` reference block ids on the page, in beat order.
-- Prefer fixing block order/headings over hand-authoring overrides. Overrides are the
-  exception, not the default.
+- Stages are listed in play order. Each block id appears in at most one stage. The tool
+  puts both panels in stage order so the editor canvas matches.
+- A block left out joins the stage of the block above it. A stage may have no exercise
+  (learners read and continue) or no explanation.
+- `stages: []` returns the page to automatic stages.
+- Stored as `page.mobileBeatsOverride = [{label, blockIds}]` (an older field name; no
+  other shape is read).
+- Do not set stages on pages that automatic stages already play well.
 
-## Beat verification (add to preflight)
+## Stage verification (add to preflight)
 
-- Would this page auto-generate sensible beats? Mentally run the algorithm: does each
-  right-panel activity land with the explanation it practices?
-- Split pages: is the number of left heading sections roughly equal to the number of
-  right activities?
-- Does any beat mix several unrelated activities? If so, add a heading to split it.
+- Walk each page stage by stage. Does each exercise come right after the explanation it
+  practises?
+- Does a left warm-up repeat the right exercise? Replace or remove it.
+- Is the page back-and-forth? Split it into two pages, or set custom stages.
 - Are `viewer` / `desktop_recommended` blocks acceptable as-is on a phone, or should a
   mobile-native alternative (often an `interaction` widget) be used?
-- If auto-grouping cannot be made clean, is `mobileBeatsOverride` set correctly?

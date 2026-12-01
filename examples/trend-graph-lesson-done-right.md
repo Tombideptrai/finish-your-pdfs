@@ -71,13 +71,12 @@ What changed and why it matters:
   data moves over time, the live graph is preferred.
 - **No spoiler.** The finished shape is not sitting on the page before the writing task.
 
-## Why the mobile path is fine here
+## Why the stages are fine here
 
 - `interaction` is mobile-native (`full`), so the slider reveal works on a phone.
-- The page has one right-panel activity (the essay) anchored by one left heading section,
-  so beat generation produces a single clean beat:
-  `[h2 + interaction graph + callout] -> essay`. Explanation and action stay together on
-  mobile. No `mobileBeatsOverride` needed.
+- The page has one right-panel exercise (the essay), so it plays as one stage:
+  `[h2 + interaction graph + callout] -> essay`. On a phone that is the explanation
+  screen, then the essay screen. No custom stages needed.
 
 ## The general rule
 
