@@ -274,6 +274,7 @@ Keep the main path clean and reward the curious: put extra depth (proofs, edge c
    - Alcheris is self-study; every page plays as **stages** (explanation, then exercise) on desktop and phones alike. Read `references/alcheris-learning-beats.md`.
    - Signpost with one heading per teaching point; keep each right-panel activity next to the explanation it practices; for a split page with N activities provide about N left heading sections (rough 1:1).
    - Be mobile-behavior aware: `interaction` widgets are mobile-native (`full`); `canvas`, `mindmap`, `comparison`, and `illustration` become viewers on phones. For interactivity that must work on mobile, prefer `interaction`. Mark a genuinely desktop-only block `desktop_required` on purpose rather than shipping a cramped version.
+   - **The explanation arrives whole.** A stage's explanation shows in one piece, never block by block, so pacing comes from stages. Keep each stage to one idea (about 3 short blocks + 1 visual, under about 120 words); split longer teaching as idea -> check -> idea -> check; end intro and wrap-up pages with an activity. See "Stage size" in the reference.
    - Automatic stages handle ordinary pages. Set stages with `set_page_stages` only for true back-and-forth pages (video -> practice -> video -> practice). Never repeat the right-panel exercise as a left warm-up.
    - **Answer-gate contract.** In guided flow, `quiz`, `cloze`, `sequence`, `essay`, `custom_activity`, `artifact`, `interaction`, and `branching_scenario` blocks HARD-BLOCK progression until the learner completes them (the block dispatches an "answered" event). Every gated block MUST be completable end-to-end: a quiz needs at least one question with a valid answer; a cloze needs bracketed answers and a `wordBank`; a sequence needs >=2 real items; an essay needs a prompt (learners submit their draft); a `custom_activity` must include a working submit step; an `artifact` must call `window.AlcherisArtifact.submit` (or `.complete`) somewhere in its code; an `interaction` must be resolvable (e.g. the graph slider can reach the end, the equation puzzle has a valid target); a `branching_scenario` needs a valid `startNodeId`, every non-blank `nextNodeId` must name a node, and every path must reach an ending (a node with no choices, or a choice whose `nextNodeId` is blank). Blocks marked `desktop_required` are not gated. A gated block that cannot be completed silently traps the learner mid-lesson. Prefer non-gated equivalents (`text`, `callout`, `image`, `illustration`, `chart`) if a block is decorative and not meant to be completed.
    - **Empty text blocks are silently filtered out of the player** (`text | paragraph | h1-h6 | quote | code` with no content). An empty block leaves no visible hole to catch during editor preview, so do not ship placeholder-only text/heading blocks and assume they will be visible - they will not.
@@ -295,7 +296,7 @@ Keep the main path clean and reward the curious: put extra depth (proofs, edge c
    - Treat API `pages[].blocks` as canonical on readback; split into panels by `block.panel`.
    - Check that each block has non-empty renderer-required content.
    - Open `/learn/{lesson_id}` or editor preview and verify visible content, media, and no empty-panel messages.
-   - In guided flow the player reveals blocks one at a time. Step through each page with the reveal control (`>`, "Next step") before concluding that a block is missing.
+   - In guided flow the player shows one stage part at a time. Step through each page with Continue or `>` before concluding that a block is missing; "Show whole page" in the ⋯ menu unfolds everything.
    - Play every video in the player: it loads, it is not muted, and its sound plays. Open every artifact and confirm it loads without "Activity unavailable".
    - Walk each page stage by stage: does each exercise come right after the explanation it practises? Would the phone path (explanation screen, then exercise screen) read cleanly?
    - Run `scripts/validate_alcheris_lesson.py` when backend credentials are available.
@@ -356,6 +357,7 @@ Keep the main path clean and reward the curious: put extra depth (proofs, edge c
 - Each visual's format (still / artifact / video) was proposed with a reason and confirmed with the creator.
 - No term is used in any block, including quizzes on earlier pages, before a prominent teaching moment for it; terms are checked on a new example.
 - Teaching text is short (about 30 to 70 words of running text per page); derivations live in accordions.
+- No stage's explanation runs past about 5 blocks or 120 words, and every page (intro and wrap-up included) ends with something to do.
 - Every artifact animates its change, centres on direct manipulation, auto-advances after a fresh success, and survives a drag released away from its target.
 - The student/player route has been checked or the inability to check is reported.
 

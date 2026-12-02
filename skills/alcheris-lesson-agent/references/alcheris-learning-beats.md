@@ -17,10 +17,11 @@ stage = explanation (left-panel blocks)  ->  exercise (right-panel blocks)
 On a `single` page, the exercise is the activity that closes the stage. A block's panel
 decides which part it belongs to; a stage only records which blocks it holds.
 
-Inside a stage, desktop guided flow still reveals explanation blocks **one at a time**, with Continue between them.
-This means each block needs to stand on its own visually - do not rely on the surrounding
-blocks being visible for context; put the framing in the block's title, heading, or
-first sentence.
+A stage's explanation always appears **in one piece**, never block by block (desktop,
+Studio and phone alike). The learner gets one Continue per part: the explanation, then
+its exercise. Pacing therefore comes from the stages, not from the blocks: a long
+explanation lands as one wall. Keep each explanation short and break long teaching into
+several stages (see "Stage size" below).
 
 **Answer-gate contract.** In guided flow, `quiz`, `cloze`, `sequence`, `essay`,
 `custom_activity`, `artifact`, `interaction`, and `branching_scenario` blocks HARD-BLOCK
@@ -46,8 +47,7 @@ so a student's saved copy stays valid even after the teacher edits the lesson. A
 every block to be MEANINGFUL WHEN DETACHED from the surrounding page: a callout carries
 its own rule, a worked example carries problem + solution, a flashcard teaches without
 the lesson context, an interaction includes title + observation prompt inside the
-widget. This is the same rule as the guided-flow one-block-at-a-time reveal - both
-flatten out contextual dependencies. Blocks that only make sense next to their
+widget. Blocks that only make sense next to their
 neighbours become unusable notebook items.
 
 ## How stages are built automatically
@@ -78,6 +78,26 @@ With nothing set, the app builds stages itself (`buildPageStages(page)`):
   explain A -> try A -> explain B -> try B) are the only pages that need custom stages.
   Prefer splitting them into two pages; set custom stages when they belong on one page.
 - **Keep supporting media next to what it explains** (image/callout beside its text).
+
+## Stage size (the explanation arrives whole)
+
+- **One idea per stage.** An explanation holds about 1 heading, up to 3 short blocks and
+  1 visual, roughly 30 to 70 words of running text. More than about 5 left blocks or 120
+  words in one stage reads as a wall: split it.
+- **Split long teaching with a check, not with more text.** idea A -> quick check A ->
+  idea B -> check B. Either make it two pages, or one split page with two right
+  exercises in the same order (each extra exercise becomes its own stage). On a single
+  page, a small activity (quiz, sequence, artifact) after each idea breaks the stages.
+- **Every page ends a stage with something to do.** Intro pages close with a hook
+  activity (predict, sort, try the visual) that asks nothing the lesson has not shown;
+  wrap-up pages close with a retrieval task or self-check, not a reading-only recap.
+  A reading-only stage is allowed only when it is short (about 3 blocks).
+- **Lists of rules, tools or types become one visual or a table**, not 3-5 stacked
+  text blocks: the learner sees the whole set at once anyway.
+- **A long model or worked example goes in an accordion** ("Show the model essay") or
+  after the attempt, so the stage does not open on a page of prose.
+- **Each later exercise stands on its own.** When an exercise plays as its own stage,
+  its first line says what to do and which idea it practises.
 
 ## Mobile behavior by block type
 
@@ -129,6 +149,8 @@ Use the MCP tool `set_page_stages(lesson_id, page_index, stages)`; creators use 
 
 - Walk each page stage by stage. Does each exercise come right after the explanation it
   practises?
+- Is any stage's explanation longer than about 5 blocks or 120 words? Split it with a
+  check. Does any page end without an activity?
 - Does a left warm-up repeat the right exercise? Replace or remove it.
 - Is the page back-and-forth? Split it into two pages, or set custom stages.
 - Are `viewer` / `desktop_recommended` blocks acceptable as-is on a phone, or should a
