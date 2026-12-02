@@ -88,10 +88,11 @@ With nothing set, the app builds stages itself (`buildPageStages(page)`):
   idea B -> check B. Either make it two pages, or one split page with two right
   exercises in the same order (each extra exercise becomes its own stage). On a single
   page, a small activity (quiz, sequence, artifact) after each idea breaks the stages.
-- **Every page ends a stage with something to do.** Intro pages close with a hook
-  activity (predict, sort, try the visual) that asks nothing the lesson has not shown;
-  wrap-up pages close with a retrieval task or self-check, not a reading-only recap.
-  A reading-only stage is allowed only when it is short (about 3 blocks).
+- **Pages end with something to do, or end short.** Intro pages stay question-free (see
+  the intro rule in SKILL.md): a visual hook plus about 3 short blocks, or a hands-on
+  visual to try. Wrap-up pages close with a retrieval task (order the routine, recall
+  the rules) before the recap, not a reading-only recap. Any other reading-only stage
+  stays short (about 3 blocks).
 - **Lists of rules, tools or types become one visual or a table**, not 3-5 stacked
   text blocks: the learner sees the whole set at once anyway.
 - **A long model or worked example goes in an accordion** ("Show the model essay") or
