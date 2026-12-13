@@ -1,10 +1,11 @@
 # Alcheris Lesson Agent
 
-**Turn your notes and PDFs into practice you actually finish.**
+**You weren't going to finish that PDF anyway.**
 
-Give your AI agent a PDF, a set of notes or a video transcript. This skill has it build
-an interactive lesson in [Alcheris](https://alcheris.com): games, animated explainers
-and practice that checks your answers, all playable on desktop and phone.
+So hand it to your AI agent. With this skill, it turns the PDF, your notes or a video
+transcript into an [Alcheris](https://alcheris.com) lesson you play through: games,
+animated explainers and practice that checks your answers, on desktop and phone. Your
+place is saved, so tomorrow you pick up where you stopped.
 
 It works with Claude Code, Claude, ChatGPT, Codex and any MCP-compatible agent.
 
