@@ -88,7 +88,7 @@ With nothing set, the app builds stages itself (`buildPageStages(page)`):
   idea B -> check B. Either make it two pages, or one split page with two right
   exercises in the same order (each extra exercise becomes its own stage). On a single
   page, a small activity (quiz, sequence, artifact) after each idea breaks the stages.
-- **Pages end with something to do, or end short.** Intro pages stay question-free (see
+- **Pages end with something to do, or end short.** Intro pages have no graded questions (see
   the intro rule in SKILL.md): a visual hook plus about 3 short blocks, or a hands-on
   visual to try. Wrap-up pages close with a retrieval task (order the routine, recall
   the rules) before the recap, not a reading-only recap. Any other reading-only stage
