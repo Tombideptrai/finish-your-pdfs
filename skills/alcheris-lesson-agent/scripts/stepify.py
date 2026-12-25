@@ -8,6 +8,7 @@ Write the solution once, marking where each step starts:
     # step: Count the bytes             <- step title
     # say: Make `data = b"hello\\n"` and print `len(data)`.   <- the instruction
     # hint: `len()` counts bytes.       <- optional hint
+    # wrong: code lacks len( => You need `len()` to count.   <- optional, repeatable
     data = b"hello\\n"
     print(len(data))
 
@@ -17,12 +18,18 @@ Write the solution once, marking where each step starts:
 For each step this runs the program from the top through that step (`python -I`,
 fresh temp dir, 10 s timeout), records the output the step ADDS, and uses it as
 the step's check. Expected outputs therefore come from real runs, never by hand.
+`wrong:` lines are messages for likely mistakes, shown when a run does not pass the
+step: `<result|code|error> <has|lacks|matches> <text> => <message>`. The first one
+that fits wins. `has`/`lacks` ignore case and extra spaces; `matches` is a regex;
+`code` ignores comments. One that also fits the correct answer is rejected.
+
 It fails if a step errors or prints nothing new (a step that prints nothing
 cannot be checked).
 
 Output JSON (stdout):
     {"starterFiles": {"/main.py": {"type": "text/x-python", "content": ...}},
      "steps": [{"id", "title", "instructions", "hint",
+                "feedback": [{"where", "test", "text", "message"}],
                 "check": {"expected", "matchMode": "contains"},
                 "solutionFiles": {"/main.py": {"content": <program through this step>}}}]}
 
@@ -43,13 +50,19 @@ import subprocess
 import sys
 import tempfile
 
-MARKER = re.compile(r"^\s*#\s*(step|say|hint)\s*:\s*(.*)$", re.IGNORECASE)
+MARKER = re.compile(r"^\s*#\s*(step|say|hint|wrong)\s*:\s*(.*)$", re.IGNORECASE)
+WRONG = re.compile(r"^(result|code|error)\s+(has|lacks|matches)\s+(.+?)\s*=>\s*(.+)$", re.IGNORECASE)
+STRING_OR_COMMENT = re.compile(
+    r"""('''[\s\S]*?'''|\"\"\"[\s\S]*?\"\"\"|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*")|\#[^\n]*"""
+)
 
 SELF_TEST = '''import hashlib
 
 # step: Count the bytes
 # say: Make `data = b"hello\\n"` and print `len(data)`.
 # hint: `len()` counts bytes.
+# wrong: code lacks len( => You need `len()` to count.
+# wrong: result has 5 => You missed the newline.
 data = b"hello\\n"
 print(len(data))
 
@@ -76,6 +89,32 @@ def _trim(lines: list[str]) -> list[str]:
     return out
 
 
+def parse_wrong(value: str, title: str) -> dict:
+    match = WRONG.match(value)
+    if not match:
+        raise StepError(
+            f'Step "{title}": can\'t read "wrong: {value}". Write it like "wrong: code lacks len( => Your message".'
+        )
+    return {"where": match[1].lower(), "test": match[2].lower(), "text": match[3], "message": match[4].strip()}
+
+
+def misfire(rules: list[dict], stdout: str, code: str) -> dict | None:
+    """The first message that would also show for the correct answer."""
+    code = STRING_OR_COMMENT.sub(lambda m: m[1] or " ", code)
+    plain = lambda text: " ".join(text.split()).lower()  # noqa: E731
+    for rule in rules:
+        if rule["where"] == "error":
+            continue
+        subject = stdout if rule["where"] == "result" else code
+        if rule["test"] == "matches":
+            fits = re.search(rule["text"], subject, re.IGNORECASE | re.MULTILINE) is not None
+        else:
+            fits = (plain(rule["text"]) in plain(subject)) == (rule["test"] == "has")
+        if fits:
+            return rule
+    return None
+
+
 def parse(code: str) -> tuple[str, list[dict]]:
     starter: list[str] = []
     steps: list[dict] = []
@@ -84,7 +123,9 @@ def parse(code: str) -> tuple[str, list[dict]]:
         if match:
             kind, value = match.group(1).lower(), match.group(2).strip()
             if kind == "step":
-                steps.append({"title": value, "instructions": "", "hint": "", "lines": []})
+                steps.append({"title": value, "instructions": "", "hint": "", "feedback": [], "lines": []})
+            elif steps and kind == "wrong":
+                steps[-1]["feedback"].append(parse_wrong(value, steps[-1]["title"]))
             elif steps:
                 key = "instructions" if kind == "say" else "hint"
                 steps[-1][key] = f"{steps[-1][key]} {value}".strip()
@@ -129,6 +170,12 @@ def stepify(code: str, file: str = "/main.py") -> dict:
             stdout = run(step["code"])
         except StepError as err:
             raise StepError(f"Step {index} ({step['title']}) failed: {err}") from None
+        bad = misfire(step["feedback"], stdout, step["code"])
+        if bad:
+            raise StepError(
+                f"Step {index} ({step['title']}): the message {bad['message'][:80]!r} also fits the correct answer. "
+                "Make its condition more exact."
+            )
         expected = new_output(previous, stdout)
         if not expected.strip():
             raise StepError(f"Step {index} ({step['title']}) prints nothing new, so it can't be checked.")
@@ -143,6 +190,7 @@ def stepify(code: str, file: str = "/main.py") -> dict:
             "title": step["title"],
             "instructions": step["instructions"],
             "hint": step["hint"],
+            "feedback": step["feedback"],
             "check": {"expected": expected, "matchMode": "contains"},
             "solutionFiles": {file: {"content": step["code"]}},
         })
@@ -159,6 +207,15 @@ def self_test() -> int:
     assert got == expected, got
     assert result["starterFiles"]["/main.py"]["content"] == "import hashlib\n"
     assert result["steps"][0]["hint"] == "`len()` counts bytes."
+    assert result["steps"][0]["feedback"][0] == {
+        "where": "code", "test": "lacks", "text": "len(", "message": "You need `len()` to count."}
+    for bad_line in ("# wrong: nonsense", "# wrong: result has 1 => fits the right answer"):
+        try:
+            stepify(f"# step: one\n{bad_line}\nprint(1)\n")
+        except StepError:
+            pass
+        else:
+            raise AssertionError(f"must fail: {bad_line}")
     try:
         stepify("x = 1\n# step: silent\ny = 2\n")
     except StepError:
