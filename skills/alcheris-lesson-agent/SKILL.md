@@ -76,7 +76,7 @@ This is where a lesson earns its place over a plain page. Do not trade it for de
 
 - A useful reply names the slip, says why it is wrong, and gives the next move: "You multiplied by 5%. That gives the growth, not the new price. Add it to the $40." Never only "Try again".
 - Each wrong option is a mistake a real learner would make. If you cannot say who would pick it, replace it.
-- **Multiple choice** shows one explanation for the whole question, so cover each tempting option in it: "If you chose $42, you...".
+- **Multiple choice** gives a second try in practice quizzes. Write `optionReplies`, one per option in the same order, with `""` for the right one. The learner sees the reply after a first wrong pick, so name the slip and the next move but never give the answer away. The `explanation` comes at the end and says why the right answer is right. Two-option questions and exam mode never show replies, so cover the mistake in the `explanation` there.
 - **Code** steps carry `# wrong:` lines. **Artifacts** give each wrong move its own clue, and "Show me" after about three misses.
 - **Open writing** uses an essay with `modelAnswer` and a `selfCheck` list. Never use `short_answer` for it: that type needs an exact match.
 

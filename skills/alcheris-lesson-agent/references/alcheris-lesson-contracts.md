@@ -168,6 +168,7 @@ Minimum visible content by block type:
 - `recording`: include a media URL for playback, or use only when the learner is meant to record.
 - `quiz`: `content.questions` must be non-empty. Each question needs a visible `question`, a supported `type`, the correct answer field for that type, and feedback/explanation when used for practice.
   - `multiple_choice`: at least 2 options and valid `correctAnswerIndex`.
+  - `optionReplies` (optional, `multiple_choice` and `multiple_select`): a list the same length and order as `options`, `""` for each correct option. In practice mode with 3 or more options, a first wrong answer shows the reply for the chosen option and keeps the answer hidden; the learner then tries again or presses Show answer. With no reply, the learner sees a general message. Exam mode does not show replies. Example: `"options": ["$42", "$2", "$40"], "correctAnswerIndex": 0, "optionReplies": ["", "That is only the growth. Add it to the price.", "That is today's price. Add a year of growth."]`.
   - `multiple_select`: at least 2 options and valid `correctAnswerIndices`.
   - `short_answer`: non-empty `correctShortAnswer`. It is graded by exact text match (case-insensitive), so use it only for one word, number, or fixed phrase. Never use it for "write it in your own words" tasks: any genuine paraphrase is marked wrong. Use an `essay` with `modelAnswer` + `selfCheck` for open writing.
   - `cloze`: bracketed answers inside the question text, e.g. `The value [increased/rose] sharply`.
