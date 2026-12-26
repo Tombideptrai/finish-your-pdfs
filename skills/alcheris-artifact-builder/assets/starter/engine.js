@@ -10,7 +10,10 @@
 
    Optional CONFIG.fitDrawing = true: the drawing's height follows the stage's
    real shape (no letterbox on phones) and the scene is redrawn on resize
-   without replaying animations. Scenes must lay out from VIEW.h. */
+   without replaying animations. Scenes must lay out from VIEW.h.
+
+   The learner's place is remembered (persist/reopen below). If your scene has values
+   the learner sets, add them to persist() and read them back in reopen(). */
 const C = CONFIG;
 const NS = "http://www.w3.org/2000/svg";
 const svg = document.getElementById("stage");
@@ -120,6 +123,7 @@ function answer(i, revealed = false) {
     return;
   }
   solved.add(stepKey());
+  persist();
   renderCheck();
   renderChrome();
 }
@@ -152,6 +156,7 @@ function finishTab() {
   const id = tab().id;
   if (done.has(id)) return;
   done.add(id);
+  persist();
   window.AlcherisArtifact?.track("tab_finished", { tab: id });
   // Guided flow waits for this: without complete()/submit() the learner is stuck.
   if (done.size === C.tabs.length) window.AlcherisArtifact?.complete({ finished: Array.from(done) });
@@ -161,6 +166,7 @@ function finishTab() {
 function go(newStep, forward) {
   clearTimers();
   step = newStep;
+  persist();
   renderCheck();
   renderChrome();
   applyStep(tab(), step, forward);
@@ -171,6 +177,24 @@ function redraw() {
   svg.replaceChildren();
   buildScene(tab());
   applyStep(tab(), step, false); // no replayed animation
+}
+
+let opening = true; // opening is not something the learner did
+function persist() {
+  if (opening) return;
+  window.AlcherisArtifact?.saveState?.({ tab: tab().id, step, done: [...done], solved: [...solved] });
+}
+
+// Back to where the learner left off. Tabs and steps that no longer exist are ignored.
+function reopen() {
+  const saved = window.AlcherisArtifact?.getState?.() || {};
+  const list = (v) => (Array.isArray(v) ? v : []);
+  list(saved.done).forEach((id) => { if (C.tabs.some((t) => t.id === id)) done.add(id); });
+  list(saved.solved).forEach((key) => solved.add(String(key)));
+  const i = C.tabs.findIndex((t) => t.id === saved.tab);
+  openTab(Math.max(0, i));
+  if (i >= 0 && Number.isInteger(saved.step) && saved.step > 0 && saved.step < tab().steps.length) go(saved.step, false);
+  opening = false;
 }
 
 function openTab(i) {
@@ -215,4 +239,4 @@ if (C.fitDrawing) {
   fitDrawing();
 }
 
-openTab(0);
+reopen();

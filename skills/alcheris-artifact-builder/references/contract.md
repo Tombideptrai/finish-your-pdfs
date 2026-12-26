@@ -62,10 +62,24 @@ The host inlines every `.css` file and every `.js` file into the entry HTML. `<l
 window.AlcherisArtifact?.track('step_viewed', { step: 2 });   // analytics, aggregate only
 window.AlcherisArtifact?.complete({ transformed: ['table'] }); // marks the block done
 window.AlcherisArtifact?.submit({ answer }, { files });        // teacher review inbox
+const saved = window.AlcherisArtifact?.getState?.();            // this learner's last saveState, or null
+window.AlcherisArtifact?.saveState?.({ step: 'guess', guess: 42 }); // keep their place and answers
 window.AlcherisArtifact?.onThemeChange((theme) => { /* tokens already applied to :root */ });
 ```
 
 The host writes theme tokens onto `document.documentElement` and sets `data-alcheris-theme="light|dark"` and `color-scheme`. Allowed tokens: `--color-background`, `--color-foreground`, `--color-muted`, `--color-muted-foreground`, `--color-border`, `--color-input`, `--color-card`, `--color-card-foreground`, `--color-surface`, `--color-surface-foreground`, `--color-primary`, `--color-primary-foreground`, `--color-accent`, `--color-accent-foreground`, `--color-ring`, `--color-success`, `--color-warning`, `--color-error`, `--radius`.
+
+### Remembering the learner's work
+
+The frame has no storage of its own. It hands its state to the player, which keeps it on the learner's device and in their account, and gives it back the next time the activity opens. Creators never see it.
+
+- `getState()` answers at once, so read it before the first draw. Call it once, at the start.
+- `saveState(state)` replaces the whole previous state. It takes a plain object up to 4,000 characters of JSON and returns `false` when it did not take it. No files, dates or functions.
+- Save when the learner does something: a step reached, an answer checked, a drag **released**. Not on every pointer move, and not on opening.
+- Refer to steps, options and cases by **id**, not by position. Check everything you read back: the creator may have changed the activity since, so ignore what no longer exists.
+- If the activity draws random cases, save the case, so the learner does not come back to a different question.
+- Reopening must not play the answer animation, move on by itself, or score anything. If `complete()` was called before, the player already knows; calling it again is harmless.
+- In the editor, the creator preview and read-only phone view, `getState()` is `null` and nothing is kept.
 
 ## Security
 

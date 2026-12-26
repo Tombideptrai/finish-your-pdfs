@@ -124,6 +124,9 @@ def check(d):
         warn("a data/series colour is tied to --color-primary; it can collide with other series in teacher themes")
     if not re.search(r"@media[^{]*max-width", css):
         warn("no max-width media query: check phone frames (320-383px wide, 9:16) with frame_check.html")
+    if completion != "none" and not re.search(r"\bsaveState\b", code):
+        warn("never calls AlcherisArtifact.saveState: the learner starts over after a reload; "
+             "see 'Remembering the learner's work' in references/contract.md")
     if re.search(r"\beval\s*\(|new\s+Function\s*\(", code):
         warn("eval/new Function found: avoid in artifacts")
     return errors, warnings

@@ -1,6 +1,10 @@
 /* Shared motion + scene framework for the TVM artifacts. build.mjs inlines it after CONFIG.
    - tween()/wait() are tied to a scene generation: leaving a scene freezes its animations.
-   - scenes(): header, dots, Back/Next, completion. Each runner gets (api) and calls api.finish(). */
+   - scenes(): header, dots, Back/Next, completion. Each runner gets (api, cfg, done) and calls api.finish().
+   - scenes() also remembers: after a reload the learner is back on their scene, with finished
+     scenes marked done. For values inside a scene (a dragged point, a typed number, a random
+     case) call api.keep({ ... }) when they change and start from api.kept. Give every scene
+     a stable id. */
 const NS = "http://www.w3.org/2000/svg";
 const UI = {
   board: document.getElementById("board"), label: document.getElementById("step-label"),
@@ -83,15 +87,25 @@ function draggable(node, svg, { onDown, onMove, onUp }) {
 }
 
 function scenes(C, runners) {
-  const done = new Set();
+  const ids = runners.map((_, n) => String(C.scenes[n]?.id ?? n));
+  const saved = window.AlcherisArtifact?.getState?.() || {};
+  const list = (v) => (Array.isArray(v) ? v : []);
+  const done = new Set(list(saved.done).map((id) => ids.indexOf(id)).filter((n) => n >= 0));
+  const kept = saved.kept && typeof saved.kept === "object" ? { ...saved.kept } : {};
   let i = 0;
   let completed = false;
+  let opening = true; // opening a scene is not something the learner did
+  const persist = () => {
+    if (!opening) window.AlcherisArtifact?.saveState?.({ scene: ids[i], done: [...done].map((n) => ids[n]), kept });
+  };
   const api = {
+    get kept() { return kept[ids[i]] || {}; },
+    keep(values) { kept[ids[i]] = { ...kept[ids[i]], ...values }; persist(); },
     fb: null,
     say(text, kind = "") { api.fb.textContent = text; api.fb.className = `feedback${kind ? " " + kind : ""}`; },
     finish() {
       const fresh = !done.has(i);
-      done.add(i); UI.next.disabled = false;
+      done.add(i); UI.next.disabled = false; persist();
       if (fresh && i < runners.length - 1) { const k = i; autoNext(() => { if (i === k) enter(k + 1); }, api.fb?.textContent); }
       if (i === runners.length - 1 && !completed) { completed = true; window.AlcherisArtifact?.complete({ scenes: runners.length }); }
     },
@@ -115,12 +129,16 @@ function scenes(C, runners) {
     const kids = runners[k](api, cfg, done.has(k)) || [];
     UI.board.replaceChildren(...kids, api.fb);
     track("step_viewed", { step: cfg.id });
+    persist();
     api.start?.(); api.start = null;
   }
   UI.next.addEventListener("click", () => { if (done.has(i) && i < runners.length - 1) enter(i + 1); });
   UI.back.addEventListener("click", () => { if (i > 0) enter(i - 1); });
   // Test hook: jump to scene k (earlier scenes count as done). Used by scripts/shoot_scenes.py.
   window.__alcScene = (k) => { for (let j = 0; j < k; j++) done.add(j); enter(Math.min(k, runners.length - 1)); };
-  enter(0);
+  // Only a scene that still exists, with every scene before it finished.
+  const back = ids.indexOf(saved.scene);
+  enter(back > 0 && ids.slice(0, back).every((_, n) => done.has(n)) ? back : 0);
+  opening = false;
   return api;
 }

@@ -130,6 +130,15 @@ Founder feedback: "I want automatic progress. I don't want to click on year 2."
 - Never auto-advance after a wrong answer, on the last step, or when the learner goes Back to a step they already finished.
 - `assets/snippets/auto.js` implements this (`autoNext(go, text)`, `cancelAuto()` on every step change).
 
+## Remember the learner's work
+
+A learner who reloads, or comes back on another device, must find the activity as they left it. A plain web page can do this, so an activity that starts over feels broken.
+
+- **`scenes()` in `motion.js` and the starter already remember the step.** Give every scene a stable `id`.
+- **Values inside a scene are yours to keep.** In `motion.js`, call `api.keep({ guess: 42 })` when a drag is released, a number is set or a random case is drawn, and start the scene from `api.kept`. In the starter, add them to `persist()` and `reopen()`.
+- **The third argument of a runner, `done`, means the learner finished this scene before.** Draw its finished state, with the feedback, and do not make them do it again.
+- **Your own engine:** use `getState()` and `saveState()` directly. The rules are in `references/contract.md`.
+
 ## Touch-proof drags
 
 A drag that only listens on the element it started on breaks on phones: the finger leaves a small SVG shape (and iOS can drop pointer capture), so the release is lost and the step stays locked. That's what made a learner think the year-2 guess had to be exactly $121.
@@ -201,6 +210,7 @@ When a lesson set needs several games, keep one folder with one engine per game 
 - [ ] Something moves on every step, and the main action is direct manipulation, not chip-and-Next.
 - [ ] Every new term is taught (big card + animation) before any question about it, and checked on a new example.
 - [ ] Steps auto-advance after a fresh success (countdown on Next, skippable, not on Back or wrong answers).
+- [ ] Reload halfway and at the end: the step, the answers and any random case are still there, and nothing plays or completes by itself (`shoot_scenes.py --resume` shows each scene as it reopens).
 - [ ] Drags track the window and survive a release away from the target; a guess counts on first move.
 - [ ] `shoot_scenes.py` sheets checked for every scene: no label on a line without a halo, no text outside its shape, no tag over a neighbour, chart text about 10 px or more on screen at 360 px wide.
 - [ ] The artifact reports its own height (`AlcherisArtifact.resize`), and in the player the frame settles at the content height.

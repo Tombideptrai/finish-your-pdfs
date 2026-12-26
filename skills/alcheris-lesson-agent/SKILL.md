@@ -189,6 +189,7 @@ Rules:
 - In every activity, make the likely mistakes from your plan. Does the reply explain that mistake? Can you recover?
 - Check that two different mistakes never lead to the same wrong number, or the learner gets the wrong clue.
 - Look at screenshots too. Text checks miss cut-off labels and symbols that are hard to read.
+- Reload the page halfway through an activity. The step and the answers must still be there.
 - Then answer correctly and reach the end. Note anywhere you had to guess what to do.
 - Try the final task without looking back. If a page was needed and missing, add it.
 
