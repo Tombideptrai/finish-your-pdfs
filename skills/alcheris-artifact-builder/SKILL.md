@@ -9,6 +9,8 @@ An artifact is a small HTML/CSS/JS app in a sandboxed iframe inside a lesson. Yo
 
 **The creator's wishes come first.** If they describe a style, show a reference or ask for something this guide advises against, do what they ask. The design advice below fills in what they left open.
 
+**What to read:** with only a chat and the Alcheris connector, read `references/look.md`, `references/no-code.md`, `references/contract.md`, `assets/scene/pan.html` and `assets/kit/kit.js`, and skip the rest until you need it. If you can run code, read `look.md`, `tools.md` and `3d-pictures.md`.
+
 | Path | What it is |
 |---|---|
 | `references/look.md` | How to draw recognisable things in code, choose type and colour, and three worked drawings in different styles. **Read it before you write any markup.** |
@@ -17,6 +19,7 @@ An artifact is a small HTML/CSS/JS app in a sandboxed iframe inside a lesson. Yo
 | `assets/render/` | The picture maker those pictures come from, with a working example. |
 | `assets/scene/pan.html` | One small scene drawn to a finished level: light, depth, crop, and a control that belongs to the picture. **Study it for the level of finish, not to copy its look.** |
 | `assets/kit/kit.js` | Behaviour only: tweens, phone-safe dragging, remembering progress, reporting height. It has no layout and no styles. |
+| `references/no-code.md` | **Only a chat and the connector? Read this before you design.** How to put the files together, check the layout by arithmetic, and save. |
 | `references/contract.md` | Definition fields, save rules, the bridge. Read before saving, or when a save is rejected. |
 | `references/frame-and-sizing.md` | How the host sizes frames. Read when layout misbehaves. |
 | `references/upload-and-verify.md` | Connector calls for adding and checking artifact blocks. |
@@ -29,7 +32,7 @@ There is deliberately no page template or stylesheet to copy. Each activity gets
 Answer these six in a few lines each, for yourself:
 
 1. **What does the learner do, and what do they notice because of it?** One action, one discovery. "Drags the outlier; the average chases it and the median stays."
-2. **What real thing is this about?** Name the physical object, place or person a learner would picture. For an abstract idea, pick the everyday situation where it happens. That thing is the picture. It is drawn so that someone recognises it with all the labels removed.
+2. **What real thing is this about?** Name the object, place or person a learner would picture. For an abstract idea, pick the everyday situation where it happens, or use the chart, page or contract itself when that is what people work with. That thing is the picture. It is drawn so that someone recognises it with all the labels removed.
 3. **How does the action happen on the picture?** The learner moves a part of the thing itself: opens the gate, pours the water, slides the person along the row. A slider or button beside a picture is second best.
 4. **What does this subject look like?** Think of where the subject lives (a workshop drawing, a kitchen, a field guide, a shop receipt, a night sky) and take the colours, type and line quality from there. Write down 3 to 5 colours with a job each, one type choice, one line about how things are drawn, where the light comes from, and how the page is arranged (not automatically centred title, picture, sentence, button).
 5. **Who is it for?** Pick the look by audience before subject. Children and light topics can be playful. Adults and professionals need to be taken seriously: see "Pick the look by who is learning" in `look.md`.
@@ -56,7 +59,7 @@ Habits that make an activity look machine-made. Use one only when the subject or
 - **Let them act first**, then name what they saw. The first thing to touch is obvious in about 3 seconds and reacts at once.
 - **Never ask about a term you have not shown.** Introduce it on the picture, in plain words, before any question uses it.
 - **A guess, then the reveal**, is stronger than an explanation.
-- **Every wrong move gets its own short reason.** After about three misses offer "Show me", and do not praise an answer you gave.
+- **Every wrong move gets its own short reason.** After about three misses offer "Show me", and do not praise an answer you gave. It still counts as finished. In open play with no wrong answer, a hint about what to try next does the same job.
 - **When the learner must calculate**, grade on a Check button, not live on every tap.
 - **Several steps?** Show one at a time, and carry on by itself a few seconds after a success, with a way to skip the wait. Never move on by itself after a wrong answer or when they return to a finished step.
 - **End with the idea in one sentence**, tied to what they did.
@@ -66,11 +69,11 @@ Habits that make an activity look machine-made. Use one only when the subject or
 
 - **Files:** `/index.html`, `/styles.css`, `/script.js`, under 200 KB in total, counting pictures written into the files. No network: no web fonts or libraries. Pictures may also come from the creator's Alcheris media library (`references/tools.md`).
 - **Height comes from the content.** Never use `100vh`, `height: 100%` or any height taken from the frame. Size the picture from the width. Never use `overflow: auto` or `scroll`; the frame does not scroll.
-- **It must fit a phone:** 320 px wide and at most about 530 px tall in its tallest state (longest feedback, all buttons showing). On desktop it is about 480 to 680 px wide: use the room for the picture, and cap the whole activity at about 720 px. Do not write `overflow: hidden` on the page: the player handles it, and the file opened by itself must be able to scroll.
+- **It must fit a phone:** 320 px wide and at most about 530 px tall in its tallest state (longest feedback, all buttons showing). On desktop it is about 480 to 680 px wide: use the room for the picture, and cap the whole activity at about 720 px **wide**. A square picture that wide is already 720 px tall, so lower the cap, or use a wider `viewBox`, if the picture is taller than it is wide. Do not write `overflow: hidden` on the page: the player handles it, and the file opened by itself must be able to scroll.
 - **The picture never jumps.** Put the words below it, with room for two or three lines, and write the longest message to fit. If one is longer, let the bottom grow instead of leaving an empty band all the time.
-- **SVG with a `viewBox`** scales the picture. A 360-wide `viewBox` is drawn at about 0.82 on a small phone, so text in it needs to be 14 or more there to stay above 11 px.
+- **SVG with a `viewBox`** scales the picture. A 360-wide `viewBox` is drawn at 0.89 on a small phone (320 / 360), or about 0.82 with 12 px of page padding each side. Make text in it 14 or more, so that it stays above 11 px.
 - **Light and dark:** the host sets `data-alcheris-theme` on `<html>` and gives `--color-background`, `--color-foreground`, `--color-muted-foreground`, `--color-border`, `--color-primary` and others. If the picture colours the whole page, as in `pan.html`, use your own fixed colours for page and text, and the activity looks the same in both. If the page stays plain, use background and foreground for page and text, with a fallback: `var(--color-background, #fff)`. Never mix the two: your own page colour with the host's text colour becomes unreadable in one of the themes. Never write `--radius: var(--radius, 8px)`: a variable that refers to itself is thrown away.
-- **Touch:** targets of 44 px or more, drags followed on `window` (`drag()` in the kit does this). Draggable things also work with the arrow keys and have a name for screen readers.
+- **Touch:** targets of 44 px or more, drags followed on `window` (`drag()` in the kit does this). Things that slide along a range also work with the arrow keys. Things that are picked up and dropped somewhere also work with a tap, Enter or Space. Both have a name for screen readers.
 - **Finish:** call `window.AlcherisArtifact?.complete({...})` when the learner is done, or guided lessons get stuck. Spell it exactly like that: the save check looks for `AlcherisArtifact.complete(` or `AlcherisArtifact?.complete(`, and rejects `complete?.(` and a renamed bridge.
 - **Remember:** save progress when something is done or a drag ends, and restore it on opening without replaying animations or praise (`kit.js` has `load()` and `save()`).
 - **Height reports:** call `reportHeight(rootElement)` from the kit once.
@@ -78,7 +81,7 @@ Habits that make an activity look machine-made. Use one only when the subject or
 
 ## 5. Look at it, then fix it
 
-If you can run code, play it with `scripts/play.mjs`: real clicks, wrong moves too, at 320 and 640 px wide. Also check it **while things are moving**, when the words and the picture can disagree. Otherwise take screenshots of every step. If you cannot, go through the markup and work out where things land. Either way, answer these honestly and fix what fails:
+If you can run code, play it with `scripts/play.mjs`: real clicks, wrong moves too, at 320 and 640 px wide. Also check it **while things are moving**, when the words and the picture can disagree. Otherwise take screenshots of every step. If you cannot, work it out by hand as in `references/no-code.md`. Either way, answer these honestly and fix what fails:
 
 1. With every word covered, could someone name the subject?
 2. Is the picture the first thing you see, and is the thing to touch the second?

@@ -4,11 +4,12 @@ Source of truth: `frontend/src/features/block/artifact/ArtifactBlock.jsx` and `a
 
 ## Two framing modes
 
-`ArtifactBlock` renders the iframe with `adaptiveHeight = isFullPanelMode || isEditable || suppressTracking`.
+`ArtifactBlock` renders the iframe with `adaptiveHeight = isFullPanelMode || isEditable || suppressTracking || fitsContent`. `fitsContent` is true unless your code uses the frame's height anywhere (`100vh`, `innerHeight`, a height media query).
 
 | Where | Mode | Frame size |
 |---|---|---|
-| Student player, inline in a page or beat | fixed | `width: 100%`, `aspect-ratio: <preset>` (portrait 9/16, square 1) |
+| Student player, inline in a page or beat | adaptive | same as the editor below |
+| The same, when the code uses the frame's height | fixed | `width: 100%`, `aspect-ratio: <preset>` (portrait 9/16, square 1), and anything taller is cut off |
 | Editor canvas (`isEditable`) | adaptive | height = reported content height (max 8192px) |
 | Teacher preview (`?preview=1`, so `suppressTracking`) | adaptive | same |
 | Full panel (`rightPanelMode: artifact`) | adaptive, inside a stage fitted to the preset ratio | same |
@@ -45,7 +46,7 @@ svg.picture { display: block; width: 100%; height: auto; }  /* height follows th
 
 ## Phones
 
-The mobile path (`mobileLearningBeats.js`) renders artifacts with `mobileBehavior.mode: "full"` inline, so it uses the fixed frame at the phone's content width:
+The mobile path (`mobileLearningBeats.js`) renders artifacts with `mobileBehavior.mode: "full"` inline, at the phone's content width. Aim to fit the 9:16 shape, which is about one screen:
 
 | Device | Frame (9:16) |
 |---|---|

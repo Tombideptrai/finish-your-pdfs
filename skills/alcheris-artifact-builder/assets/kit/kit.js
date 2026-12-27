@@ -31,10 +31,13 @@ function tween(ms, step, ease = easeInOut) {
 }
 
 /* Drag on an SVG shape. move and end get {x, y} in viewBox units. Follows the finger over the whole window,
-   because on phones it soon leaves a small shape. Give the shape a generous transparent hit area. */
+   because on phones it soon leaves a small shape. Give the shape a generous transparent hit area.
+   end also gets { moved, cancelled }: not moved means a tap, cancelled means the phone took the finger away.
+   Handle taps there: a "click" listener on the same shape does not fire on phones. */
 function drag(node, svg, { start, move, end }) {
   node.style.touchAction = "none";
   node.style.cursor = "grab";
+  node.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false }); // some phones ignore touch-action inside an SVG
   const at = (e) => {
     if (!svg.getScreenCTM) { const r = svg.getBoundingClientRect(); return { x: ((e.clientX - r.x) / r.width) * (svg.width || r.width), y: ((e.clientY - r.y) / r.height) * (svg.height || r.height) }; } // a canvas: its own pixels
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return { x: p.x, y: p.y };
@@ -42,12 +45,13 @@ function drag(node, svg, { start, move, end }) {
   node.addEventListener("pointerdown", (e) => {
     e.preventDefault();
     start?.(at(e));
-    const onMove = (ev) => { ev.preventDefault(); move?.(at(ev)); };
+    let moved = false;
+    const onMove = (ev) => { ev.preventDefault(); moved ||= Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) > 6; move?.(at(ev)); };
     const onEnd = (ev) => {
       removeEventListener("pointermove", onMove);
       removeEventListener("pointerup", onEnd);
       removeEventListener("pointercancel", onEnd);
-      end?.(at(ev));
+      end?.(at(ev), { moved, cancelled: ev.type === "pointercancel" });
     };
     addEventListener("pointermove", onMove, { passive: false });
     addEventListener("pointerup", onEnd);
@@ -64,7 +68,7 @@ function reportHeight(root) {
   let timer = 0, width = -1;
   const send = () => { const h = Math.ceil(root.getBoundingClientRect().height); if (h > 0) window.AlcherisArtifact?.resize?.(h); };
   const soon = () => { clearTimeout(timer); timer = setTimeout(send, 60); };
-  new MutationObserver(soon).observe(root, { childList: true, subtree: true, characterData: true });
+  new MutationObserver(soon).observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden", "class"] });
   addEventListener("resize", soon);
   setInterval(() => { if (innerWidth !== width) { width = innerWidth; soon(); } }, 500); // the player may open the frame at 0 px
   [30, 400, 1500].forEach((ms) => setTimeout(send, ms));

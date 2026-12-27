@@ -4,7 +4,7 @@ First find out what you have, then take the best row you can. Do not promise a c
 
 | You have | Best picture you can make | How |
 |---|---|---|
-| **Only a chat and the Alcheris connector** | A drawn scene in SVG or canvas, with light and depth | `look.md`, and `assets/scene/pan.html` for the level of finish |
+| **Only a chat and the Alcheris connector** | A drawn scene in SVG or canvas, with light and depth | `look.md`, `assets/scene/pan.html` for the level of finish, and `no-code.md` for putting it together |
 | **A computer: you can run Node and Chrome** | Real 3D pictures with soft light, cut into parts that move | `3d-pictures.md` and `assets/render/` |
 | **An image maker** (ChatGPT and others) | One painted or photographic background | Make the picture, save it to the media library, draw the moving parts on top |
 | **The creator's own photo or drawing** | The real thing, which often beats all of these | Put it in the media library and draw on top of it |
