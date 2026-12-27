@@ -6,7 +6,7 @@ For a game with a board, parts to place, goals and numbers. A small activity (on
 
 ## Lay it out like a game, not like a web page
 
-The board fills the whole frame. Everything else floats over it, at the edges, on small cards:
+The board fills the whole frame. Everything else floats over it, at the edges:
 
 | Piece | Where | Keep it small |
 |---|---|---|
@@ -15,7 +15,15 @@ The board fills the whole frame. Everything else floats over it, at the edges, o
 | Message and its button | above the parts, or in an empty corner of the board | one bold sentence and one or two more |
 | Chart | a small one beside the goals | a tap opens it large, over the game, with a Close button that Escape also presses |
 
-**Let the learner fold the cards.** A small arrow on the goals and on the message (`aria-expanded`, at least 40 px to tap) folds each to one line: "1 of 3 goals met", or the bold sentence with its button. Never fold away a button the learner needs. Arrange again after folding, so that the board grows into the space.
+**No boxes behind them, if possible.** Let the words, the chart and the parts lie straight on the scene, so that they take no space from it. Then:
+
+- The empty edge of the board may run under the words. What the learner taps or reads (places, pieces, labels) may not.
+- Draw calm ground there: one light or one dark tone, no detail. Put a soft glow in the ground's own colour behind the letters (`text-shadow`), for where the board's edge passes under them.
+- Measure the contrast against the finished picture, at least 4.5 to 1, also for red words and parts that are used up. Greys and reds that work on white are usually too faint here.
+- Only the main button, and the part that is picked, are filled. If the scene is busy everywhere, use a card that lets some of it through.
+- The empty space around the words must let taps through to the board: `pointer-events: none` on the group, `auto` on its buttons.
+
+**Let the learner fold the goals and the message.** A small arrow on the goals and on the message (`aria-expanded`, at least 40 px to tap) folds each to one line: "1 of 3 goals met", or the bold sentence with its button. Never fold away a button the learner needs. Arrange again after folding, so that the board grows into the space.
 
 Never stack these under the board. The learner has to see the board change and the numbers move at the same moment.
 
@@ -40,7 +48,7 @@ new ResizeObserver(arrange).observe(document.querySelector('main')); // the widt
 Fixed breakpoints fail between the sizes you tried. Instead:
 
 1. Measure where each control is now (`getBoundingClientRect`), and add 8 px around it.
-2. Find the largest scale at which the board, with its labels, fits in the frame without touching any control. Try the middle of the range, then halve it, 8 times; at each scale try a grid of positions. Test the board's real outline, not the box around it: a board seen at an angle leaves two corners empty, and the controls belong there.
+2. Find the largest scale at which the board, with its labels, fits in the frame without touching any control. Try the middle of the range, then halve it, 8 times; at each scale try a grid of positions. Test the outlines of the pieces and places, not one box around the board: a board seen at an angle leaves two corners empty, and the controls belong there. The whole board still stays inside the frame.
 3. Have two or three arrangements of the controls (parts with the picture beside the name, or above it; goals in a corner, or across the top) and use the one that gives the largest board.
 4. If the smallest place to tap would be under 40 px, make the frame taller, 20 px at a time. A little scrolling is better than a game nobody can hit.
 
