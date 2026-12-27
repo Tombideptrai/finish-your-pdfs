@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- One finished scene, to show the level of finish. Subject: water coming to the boil, early morning.
+     Light: low sun from a window on the LEFT. So every lit side is left, every shadow falls right. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pan</title>
+<style>
+  /* The page is part of the scene: it continues the counter, and the words use the scene's colours. */
+  html, body { margin: 0; }
+  body { background: #20302c; color: #f6e9d2; font: 17px/1.45 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+  main { position: relative; }
+  svg { display: block; width: 100%; height: auto; }
+  h1 { position: absolute; left: 5%; top: 4.5%; width: 54%; margin: 0; font-size: clamp(21px, 6.4vw, 40px); line-height: 1.08; font-weight: 600; text-wrap: balance; }
+  p { margin: 0; padding: 12px 5% 18px; min-height: 3em; }
+  .steam, .flame, .bubbles { transition: opacity .6s, transform .6s; }
+  .flame { transform-origin: 178px 292px; }
+  [data-heat="0"] .flame { opacity: 0; transform: scaleY(.2); }
+  [data-heat="1"] .flame { transform: scaleY(.55); }
+  [data-heat="0"] .bubbles, [data-heat="0"] .steam { opacity: 0; }
+  [data-heat="1"] .bubbles { opacity: .45; } [data-heat="1"] .steam { opacity: .4; }
+  #knob { cursor: pointer; } #knob:focus { outline: none; } #knob:focus-visible .ring { stroke: #fff; }
+  #dial { transition: transform .3s; transform-origin: 178px 342px; }
+</style></head>
+<body><main id="app" data-heat="0">
+<h1>When does water really boil?</h1>
+<svg viewBox="0 0 360 380" role="group" aria-label="A copper pan of water on a gas ring in morning light">
+  <defs>
+    <!-- Gradients here model LIGHT on a surface. They are not decoration. -->
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#5f8577"/><stop offset=".55" stop-color="#3d5f55"/><stop offset="1" stop-color="#253d37"/></linearGradient>
+    <linearGradient id="copper"><stop stop-color="#8e4526"/><stop offset=".1" stop-color="#d9824f"/><stop offset=".22" stop-color="#ffd3a4"/><stop offset=".34" stop-color="#dd8550"/><stop offset=".72" stop-color="#97492a"/><stop offset=".94" stop-color="#5a2718"/><stop offset="1" stop-color="#8a4a30"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d8c3a0"/><stop offset="1" stop-color="#7d6c58"/></linearGradient>
+    <linearGradient id="fire" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#2f6fe0"/><stop offset=".6" stop-color="#7fc0ff"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
+    <pattern id="tiles" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M0 0H45M0 0V45" stroke="#17302a" stroke-opacity=".35" stroke-width="2"/><path d="M2 2.500H44M2.500 2V44" stroke="#e9ffe9" stroke-opacity=".12"/></pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="near" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6"/></filter>
+  </defs>
+
+  <!-- BACKGROUND: quiet, darker away from the window, detail kept low in contrast -->
+  <rect width="360" height="304" fill="url(#wall)"/><rect width="360" height="304" fill="url(#tiles)"/>
+  <g fill="#ffe2a8" opacity=".26" filter="url(#near)"><path d="M178 0H232L300 116H246Z"/><path d="M242 0H296L360 109V116H310Z"/><path d="M251 124H305L352 204H298Z"/></g><!-- window light on the wall -->
+  <g fill="#1b2f2a"><path d="M262 40H360V46H262Z"/><path d="M284 46V74C278 78 278 98 292 98S306 78 300 74V46H296V73H288V46Z"/><path d="M330 46V84H326V104H344V84H340V46Z"/></g><!-- rail and tools, nearly silhouettes -->
+
+  <!-- MIDDLE: the counter and the thing the lesson is about, big -->
+  <rect y="292" width="360" height="88" fill="url(#top)"/><path d="M0 293H360" stroke="#fff3d8" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M100 296H330L360 306V322H130Z" fill="#2a1c14" opacity=".5" filter="url(#soft)"/><!-- cast shadow, to the right -->
+  <g class="flame"><path d="M96 292C92 278 104 274 104 264C116 274 112 284 118 292C118 280 128 276 128 264C140 274 136 284 142 292C142 280 154 276 154 263C166 274 162 284 168 292C168 280 180 276 180 263C192 274 188 284 194 292C194 280 206 276 206 263C218 274 214 284 220 292C220 280 232 276 232 264C244 274 240 284 246 292C246 280 256 276 256 266C266 276 264 284 262 292Z" fill="url(#fire)" opacity=".9"/></g>
+  <path d="M74 292V262H84V284H272V262H282V292Z" fill="#1c1a1a"/><path d="M75 263H83M273 263H281" stroke="#b9a68c" stroke-width="2"/>
+  <path d="M278 176C304 168 330 164 372 160V174C332 178 306 184 280 194Z" fill="#33211a"/><path d="M280 178C306 170 332 166 372 162" stroke="#b27a55" stroke-width="2" fill="none"/><!-- handle leaves the frame -->
+  <path d="M72 160H284V246C284 258 276 263 264 263H92C80 263 72 258 72 246Z" fill="url(#copper)"/>
+  <path d="M74 236C120 252 236 252 282 236V246C282 257 276 262 264 262H92C80 262 74 257 74 246Z" fill="#2b120b" opacity=".35"/>
+  <path d="M106 178V240" stroke="#fff4df" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <ellipse cx="178" cy="160" rx="106" ry="25" fill="#f2b888"/><ellipse cx="178" cy="161" rx="101" ry="21.500" fill="#4a2014"/>
+  <ellipse cx="178" cy="168" rx="93" ry="14.500" fill="#6fa39b"/><path d="M92 165C120 154 200 152 236 157C190 158 130 162 100 174Z" fill="#e9fff2" opacity=".6"/>
+  <g class="bubbles" fill="#dff6ec" stroke="#315f58" stroke-width="1"><ellipse cx="150" cy="170" rx="9" ry="5"/><ellipse cx="172" cy="175" rx="12" ry="5.500"/><ellipse cx="200" cy="168" rx="10" ry="5"/><ellipse cx="222" cy="172" rx="6" ry="3"/><ellipse cx="184" cy="164" rx="6" ry="3"/></g>
+  <path class="steam" d="M150 152C128 120 176 104 152 66M196 150C176 118 226 96 202 48M226 152C214 130 244 116 234 92" stroke="#fff6e2" stroke-width="13" stroke-linecap="round" fill="none" opacity=".34" filter="url(#soft)"/>
+
+  <!-- FOREGROUND: close, cropped by the frame, slightly soft. It gives depth. -->
+  <g filter="url(#near)"><path d="M-20 380C-26 330 10 312 40 322C70 330 78 356 70 380Z" fill="#d99a1f"/><path d="M-20 372C-20 334 10 318 34 325C14 334 2 352 4 380H-20Z" fill="#ffd968"/><path d="M52 328C62 332 72 344 70 380H48C58 364 60 344 52 328Z" fill="#9a620f"/></g>
+
+  <!-- THE CONTROL is a real part of the scene -->
+  <g id="knob" tabindex="0" role="button" aria-label="Gas knob. Turn up the heat."><circle class="ring" cx="178" cy="342" r="30" fill="transparent" stroke="none" stroke-width="3"/><ellipse cx="184" cy="349" rx="25" ry="22" fill="#2a1c14" opacity=".45" filter="url(#near)"/><circle cx="178" cy="342" r="23" fill="#ece0ca"/><path d="M178 319A23 23 0 0 1 178 365A30 30 0 0 0 178 319Z" fill="#8f8069" opacity=".7"/><g id="dial"><path d="M174 322H182V346H174Z" fill="#8e2f1c"/></g></g>
+</svg>
+<p id="say" aria-live="polite">The water is still. Turn the red mark on the gas knob.</p>
+</main>
+<script>
+  const app = document.getElementById("app"), knob = document.getElementById("knob");
+  const SAY = ["The water is still. Turn the red mark on the gas knob.", "Small bubbles and a little steam. It looks ready, but it is not boiling yet.", "Big bubbles break all over the surface. Now it is boiling."];
+  let heat = 0;
+  const turn = () => { heat = (heat + 1) % 3; app.dataset.heat = heat; document.getElementById("dial").style.transform = `rotate(${heat * 70}deg)`; document.getElementById("say").textContent = SAY[heat]; };
+  knob.addEventListener("click", turn);
+  knob.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); turn(); } });
+</script></body></html>

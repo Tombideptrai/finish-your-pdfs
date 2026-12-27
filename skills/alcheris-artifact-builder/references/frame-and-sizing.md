@@ -28,24 +28,20 @@ In adaptive mode, `100vh` equals the current iframe height. A root sized `height
 
 Content sized from the width has a fixed natural height for a given width, so both modes agree.
 
-## The width-only layout
+## Sizing from the width
+
+Let the page be as tall as its content, and let the picture take its height from its own shape:
 
 ```css
-:root { --pad: clamp(10px, 3vw, 18px); }
-html, body { margin: 0; overflow: hidden; }          /* no height */
-.artifact { display: grid; grid-template-rows: auto auto auto auto; gap: 10px; padding: var(--pad); } /* no height */
-.stage {
-  --ratio: 1.2222;                                    /* drawing h/w */
-  height: min(calc((100vw - 2 * var(--pad)) * var(--ratio)), calc(100vw * 16 / 9 - 290px));
-  min-height: 220px;
-}
-#stage { display: block; width: 100%; height: 100%; } /* the SVG */
+html, body { margin: 0; }                     /* no height, and no overflow: hidden */
+#app { max-width: 720px; margin: 0 auto; }    /* wider only makes the picture taller than the screen */
+svg.picture { display: block; width: 100%; height: auto; }  /* height follows the viewBox */
 ```
 
-- The first term is the drawing's natural height at full width.
-- The second term caps the total so that header, tabs, footer, and the drawing fit inside a 9:16 frame of the same width. Set the reserve (290px here) to your measured chrome height plus a small margin.
-- In a wide desktop column the natural term usually wins, and the frame has spare room at the bottom. That's fine, because the content is top-aligned.
-- With a `square` preset, swap `16 / 9` for `1`.
+- A phone frame is 320 x 569. If the words and controls need 190 px, the picture can be about 340 px tall, so a `viewBox` near square works. A taller one needs a cap: `max-height: calc(100vw * 16 / 9 - 230px)`, where 230px is everything that is not the picture plus a margin.
+- Do not turn scrolling off yourself. The player already does, and it gives the frame the height you report. With `overflow: hidden` in your own CSS, anyone who opens the file by itself in a short window loses the bottom of it.
+- In a wide column there is spare room at the bottom of the frame. That is fine, because content is top-aligned.
+- With a `square` preset the frame is as tall as it is wide.
 
 ## Phones
 
@@ -57,7 +53,7 @@ The mobile path (`mobileLearningBeats.js`) renders artifacts with `mobileBehavio
 | iPhone 14/15 (390 screen, about 343 content) | 343 × 610 |
 | Large phone (430 screen, about 383 content) | 383 × 681 |
 
-Chrome that is fine on desktop (36px tabs, a 92px reserved header, 42px buttons) eats a third of a phone frame. Tighten it under `@media (max-width: 420px)` and lower the cap reserve to match. Graph-skins went from 0.63–0.72 to 0.80–0.89 drawing scale this way.
+Headers and controls that are fine on desktop can eat a third of a phone frame. Tighten them under `@media (max-width: 420px)` so that the picture keeps its size.
 
 `mobileBehavior.mode` options: `full`, `viewer`, `simplified` (treated as `viewer`), `desktop_recommended`, `desktop_required`. Use `desktop_*` only when the activity truly cannot work by touch at phone width.
 
@@ -70,4 +66,4 @@ Chrome that is fine on desktop (36px tabs, a 92px reserved header, 42px buttons)
 - `minScale`: the smallest SVG scale factor (drawing size ÷ `viewBox` size),
 - for the adaptive frame, whether the height settled (it should be identical across samples).
 
-It expects the starter's DOM conventions: `.artifact`, `.tab`, `#next`, and `svg#stage`.
+It steps through activities that use the names `.artifact`, `.tab`, `#next` and `svg#stage`. For any other markup it measures the opening state only.
