@@ -21,6 +21,7 @@ An artifact is a small HTML/CSS/JS app in a sandboxed iframe inside a lesson. Yo
 | `assets/kit/kit.js` | Behaviour only: tweens, phone-safe dragging, remembering progress, reporting height. It has no layout and no styles. |
 | `references/no-code.md` | **Only a chat and the connector? Read this before you design.** How to put the files together, check the layout by arithmetic, and save. |
 | `references/contract.md` | Definition fields, save rules, the bridge. Read before saving, or when a save is rejected. |
+| `references/big-games.md` | A game with a board, parts and goals: how to lay the controls over the board and fit any panel size. Read it before you plan such a game. |
 | `references/frame-and-sizing.md` | How the host sizes frames. Read when layout misbehaves. |
 | `references/upload-and-verify.md` | Connector calls for adding and checking artifact blocks. |
 | `scripts/` | `build.py` (puts it together), `play.mjs` (plays it with real clicks), `validate_artifact.py`, `shoot_scenes.py`, `frame_check.html`, for when you can run code. |
@@ -68,7 +69,7 @@ Habits that make an activity look machine-made. Use one only when the subject or
 ## 4. What the player needs
 
 - **Files:** `/index.html`, `/styles.css`, `/script.js`, under 200 KB in total, counting pictures written into the files. No network: no web fonts or libraries. Pictures may also come from the creator's Alcheris media library (`references/tools.md`).
-- **Height comes from the content.** Never use `100vh`, `height: 100%` or any height taken from the frame. Size the picture from the width. Never use `overflow: auto` or `scroll`; the frame does not scroll.
+- **Height comes from the content**, except in a game that fills the panel (`big-games.md`). Never use `100vh`, `height: 100%` or any height taken from the frame. Size the picture from the width. Never use `overflow: auto` or `scroll`; the frame does not scroll.
 - **It must fit a phone:** 320 px wide and at most about 530 px tall in its tallest state (longest feedback, all buttons showing). On desktop it is about 480 to 680 px wide: use the room for the picture, and cap the whole activity at about 720 px **wide**. A square picture that wide is already 720 px tall, so lower the cap, or use a wider `viewBox`, if the picture is taller than it is wide. Do not write `overflow: hidden` on the page: the player handles it, and the file opened by itself must be able to scroll.
 - **The picture never jumps.** Put the words below it, with room for two or three lines, and write the longest message to fit. If one is longer, let the bottom grow instead of leaving an empty band all the time.
 - **SVG with a `viewBox`** scales the picture. A 360-wide `viewBox` is drawn at 0.89 on a small phone (320 / 360), or about 0.82 with 12 px of page padding each side. Make text in it 14 or more, so that it stays above 11 px.

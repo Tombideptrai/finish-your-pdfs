@@ -44,6 +44,10 @@ svg.picture { display: block; width: 100%; height: auto; }  /* height follows th
 - In a wide column there is spare room at the bottom of the frame. That is fine, because content is top-aligned.
 - With a `square` preset the frame is as tall as it is wide.
 
+## Filling the panel
+
+A big game can fill the panel instead. The host sends the height that can be used without scrolling (the panel's inside, or the visible part of the lesson page less 120 px for its controls) as `--alcheris-room` and the event `alcheris-room-change`, and again whenever it changes. See `big-games.md`.
+
 ## Phones
 
 The mobile path (`mobileLearningBeats.js`) renders artifacts with `mobileBehavior.mode: "full"` inline, at the phone's content width. Aim to fit the 9:16 shape, which is about one screen:
