@@ -15,6 +15,8 @@ The board fills the whole frame. Everything else floats over it, at the edges, o
 | Message and its button | above the parts, or in an empty corner of the board | one bold sentence and one or two more |
 | Chart | a small one beside the goals | a tap opens it large, over the game, with a Close button that Escape also presses |
 
+**Let the learner fold the cards.** A small arrow on the goals and on the message (`aria-expanded`, at least 40 px to tap) folds each to one line: "1 of 3 goals met", or the bold sentence with its button. Never fold away a button the learner needs. Arrange again after folding, so that the board grows into the space.
+
 Never stack these under the board. The learner has to see the board change and the numbers move at the same moment.
 
 ## Fill the room, at any size
