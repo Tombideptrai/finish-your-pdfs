@@ -380,7 +380,7 @@ Custom activity anti-patterns:
 
 ## Artifact Contract
 
-The full artifact definition contract (fields, `viewport` presets, sizing, bridge, validator rules, upload and verify steps) lives in the sibling skill `skills/alcheris-artifact-builder` (`references/contract.md`, `references/frame-and-sizing.md`, `references/upload-and-verify.md`). Build every artifact with that skill: start from its `assets/starter/`, run `scripts/validate_artifact.py`, and check the frames with `scripts/frame_check.html`. Do not hand-write a definition from memory: the host frame is a fixed `viewport` preset (`square` 1:1 or `portrait` 9:16, `scrolling: "none"`), the backend rejects arbitrary heights (`embedHeight`) and internal scroll regions, and files must stay under 200 KB. Long content is split into steps, tabs, or scenes instead of scrolling.
+The full artifact definition contract (fields, `viewport` presets, sizing, bridge, validator rules, upload and verify steps) lives in the sibling skill `skills/alcheris-artifact-builder` (`references/contract.md`, `references/frame-and-sizing.md`, `references/upload-and-verify.md`). Build every artifact with that skill: read its `SKILL.md` and `references/look.md` first, then run `scripts/validate_artifact.py`, and check the frames with `scripts/frame_check.html`. Do not hand-write a definition from memory: the host frame is a fixed `viewport` preset (`square` 1:1 or `portrait` 9:16, `scrolling: "none"`), the backend rejects arbitrary heights (`embedHeight`) and internal scroll regions, and files must stay under 200 KB. Long content is split into steps, tabs, or scenes instead of scrolling.
 
 What this skill decides:
 

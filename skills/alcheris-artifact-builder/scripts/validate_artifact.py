@@ -122,8 +122,8 @@ def check(d):
         warn("html/body height: 100% (host overrides it to auto; layouts relying on it break)")
     if re.search(r"--c\d+\s*:\s*var\(--color-primary", css):
         warn("a data/series colour is tied to --color-primary; it can collide with other series in teacher themes")
-    if not re.search(r"@media[^{]*max-width", css):
-        warn("no max-width media query: check phone frames (320-383px wide, 9:16) with frame_check.html")
+    if not re.search(r"@media[^{]*(?:max|min)-width", css):
+        warn("no width media query: fine if everything scales, but check phone frames (320-383px wide, 9:16) with frame_check.html")
     if completion != "none" and not re.search(r"\bsaveState\b", code):
         warn("never calls AlcherisArtifact.saveState: the learner starts over after a reload; "
              "see 'Remembering the learner's work' in references/contract.md")

@@ -3,13 +3,13 @@
 Usage:
   python shoot_scenes.py <dist-dir> [slug ...] [--out shots] [--scenes 4] [--widths 360,680] [--resume]
 
-<dist-dir> holds one folder per artifact (dist/<slug>/index.html, as build.mjs writes).
+<dist-dir> holds one folder per artifact (dist/<slug>/index.html).
 For each slug it captures scenes 1..N at the first width and scene 1 at the others, then
 (if Pillow is installed) joins them into shots/<slug>.png so you can look at a whole
 artifact in one image. Look at every sheet: overlapping labels, text spilling out of pills,
 bars running into knobs and empty scenes are only visible here.
 
-Scenes are reached with window.__alcScene(k) (motion.js scenes()) or a global enter(k).
+Scenes are reached with window.__alcScene(k) or a global enter(k).
 Engines without either only get scene 1.
 
 --resume reloads the activity after reaching each scene and shoots what a returning learner

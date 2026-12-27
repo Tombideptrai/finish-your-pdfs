@@ -53,9 +53,9 @@ and the app never drift. See `references/alcheris-interactive-blocks.md` and
     |   `-- scripts/validate_alcheris_lesson.py
     `-- alcheris-artifact-builder/
         |-- SKILL.md
-        |-- assets/ (starter template, graph-skins example)
-        |-- references/ (contract, frame-and-sizing, upload-and-verify)
-        `-- scripts/ (validate_artifact.py, frame_check.html)
+        |-- assets/ (kit: behaviour only, scene: a finished drawing, render: 3D picture maker)
+        |-- references/ (look, no-code, big-games, tools, 3d-pictures, contract, frame-and-sizing, upload-and-verify)
+        `-- scripts/ (build, play, validate_artifact, shoot_scenes, frame_check)
 ```
 
 ## Validation
